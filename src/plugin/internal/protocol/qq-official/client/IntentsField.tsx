@@ -58,9 +58,9 @@ export const IntentsField: React.FC<FieldProps<QQOfficialIntent[] | undefined>> 
                     onChange={e => toggle(intent.value, e.target.checked)}
                     className="mt-0.5 w-4 h-4 flex-shrink-0 accent-pink-500"
                   />
-                  <span>
-                    <span className="block text-sm text-theme">{intent.label}</span>
-                    <span className="block text-xs text-theme-muted">{intent.hint}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm text-theme break-words">{intent.label}</span>
+                    <span className="block text-xs text-theme-muted break-words">{intent.hint}</span>
                   </span>
                 </label>
               ))}

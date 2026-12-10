@@ -178,11 +178,14 @@ LLBOT_TAG="latest"
 
 get_npm_version() {
   local package=$1
-  local version=$(curl -s --connect-timeout 5 "https://registry.npmjs.org/${package}/latest" | grep -o '"version":"[^"]*"' | cut -d'"' -f4)
-  if [ -n "$version" ]; then
-    echo "$version"
-    return 0
-  fi
+  local registry version
+  for registry in "https://registry.npmjs.org" "https://registry.npmmirror.com"; do
+    version=$(curl -fsSL --connect-timeout 5 --max-time 10 "${registry}/${package}/latest" 2>/dev/null | grep -o '"version":"[^"]*"' | head -n 1 | cut -d'"' -f4)
+    if [ -n "$version" ]; then
+      echo "$version"
+      return 0
+    fi
+  done
   return 1
 }
 
@@ -190,7 +193,7 @@ echo ""
 echo "正在获取最新版本信息..."
 
 # 获取 LuckyLillia 版本
-LLBOT_TAG=$(get_npm_version "llonebot-dist")
+LLBOT_TAG=$(get_npm_version "@luckylillia-dev/luckylillia")
 if [ -n "$LLBOT_TAG" ]; then
   echo "LuckyLillia 最新版本: $LLBOT_TAG"
 else

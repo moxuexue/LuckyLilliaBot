@@ -17,9 +17,13 @@ export const FAILED_RUNTIME_DIR_NAME = 'llbot-runtime.failed'
 /** What the package.json of an installation may be called: the package releases are published as, or the name before */
 export const RELEASE_NAMES = ['@luckylillia-dev/luckylillia', 'llonebot-dist']
 
-/** data/ is relative to the working directory, as everywhere in the bot (common/globalVars.ts) */
-export const runtimeDir = (cwd = process.cwd()) => path.join(cwd, 'data', RUNTIME_DIR_NAME)
-export const failedRuntimeDir = (cwd = process.cwd()) => path.join(cwd, 'data', FAILED_RUNTIME_DIR_NAME)
+/** `LLBOT_DATA_DIR` if set, otherwise `data/` relative to the working directory (common/globalVars.ts) */
+export const dataDirOf = (cwd = process.cwd(), env: NodeJS.ProcessEnv = process.env) => {
+  const override = env.LLBOT_DATA_DIR?.trim()
+  return override ? path.resolve(cwd, override) : path.join(cwd, 'data')
+}
+export const runtimeDir = (cwd = process.cwd(), env: NodeJS.ProcessEnv = process.env) => path.join(dataDirOf(cwd, env), RUNTIME_DIR_NAME)
+export const failedRuntimeDir = (cwd = process.cwd(), env: NodeJS.ProcessEnv = process.env) => path.join(dataDirOf(cwd, env), FAILED_RUNTIME_DIR_NAME)
 
 /**
  * In a container: Docker's /.dockerenv, Podman's /run/.containerenv, or LLBOT_CONTAINER=1 (Kubernetes and other
@@ -95,7 +99,7 @@ export function chooseCore(options: ChooseOptions): CoreChoice {
   const own: CoreChoice = { core: path.join(options.installDir, 'llbot-core.js') }
   const env = options.env ?? process.env
   if (!(options.container ?? inContainer(env))) return own
-  const dir = runtimeDir(options.cwd)
+  const dir = runtimeDir(options.cwd, env)
   if (!existsSync(dir)) return own
   const runtime = readRelease(dir)
   if (!runtime) return { ...own, note: `${dir} 不是完整的发布包，使用镜像自带的版本` }
@@ -115,9 +119,9 @@ export function chooseCore(options: ChooseOptions): CoreChoice {
 }
 
 /** Sets a release that keeps crashing at startup aside, replacing one set aside before */
-export function setRuntimeAside(cwd = process.cwd()): string {
-  const failed = failedRuntimeDir(cwd)
+export function setRuntimeAside(cwd = process.cwd(), env: NodeJS.ProcessEnv = process.env): string {
+  const failed = failedRuntimeDir(cwd, env)
   rmSync(failed, { recursive: true, force: true })
-  renameSync(runtimeDir(cwd), failed)
+  renameSync(runtimeDir(cwd, env), failed)
   return failed
 }

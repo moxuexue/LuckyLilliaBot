@@ -13,23 +13,23 @@ const CARD_SIZE: Record<NonNullable<DashboardCardOptions['size']>, string> = {
  * row's cards share out the room it has left, so that one rendering nothing (and gone with it) leaves no hole.
  */
 const SlotCard: React.FC<{ options: DashboardCardOptions; children: React.ReactNode }> = ({ options, children }) => (
-  <section className={`slot-frame card p-4 min-w-0 flex flex-col ${CARD_SIZE[options.size ?? 'normal'] ?? CARD_SIZE.normal}`}>
+  <section className={`slot-frame card p-3.5 sm:p-4 min-w-0 max-w-full flex flex-col ${CARD_SIZE[options.size ?? 'normal'] ?? CARD_SIZE.normal}`}>
     {options.title && (
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex items-center gap-2 mb-4 min-w-0">
         {options.icon && (
-          <div className="w-8 h-8 rounded-lg gradient-primary-br flex items-center justify-center shadow-md">
+          <div className="w-8 h-8 shrink-0 rounded-lg gradient-primary-br flex items-center justify-center shadow-md">
             <Icon name={options.icon} size={16} className={GLYPH} />
           </div>
         )}
-        <h4 className="text-sm font-semibold text-theme">{options.title}</h4>
+        <h4 className="text-sm font-semibold text-theme min-w-0 truncate">{options.title}</h4>
       </div>
     )}
-    <div className="slot-body flex-1 min-w-0">{children}</div>
+    <div className="slot-body @container flex-1 min-w-0">{children}</div>
   </section>
 )
 
 export const DashboardPage: React.FC = () => (
-  <div className="flex flex-wrap gap-4">
+  <div className="flex flex-wrap gap-3 sm:gap-4">
     <Slot
       name="dashboard.cards"
       wrap={(element, contribution) => (

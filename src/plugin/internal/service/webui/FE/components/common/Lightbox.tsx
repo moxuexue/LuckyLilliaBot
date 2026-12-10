@@ -29,9 +29,9 @@ export const Lightbox: React.FC<LightboxProps> = ({ images, index, onIndex, onCl
   }, [index, count, onClose])
 
   if (!image) return null
-  const arrow = 'absolute top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors'
+  const arrow = 'absolute top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors'
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="图片预览" className="fixed inset-0 bg-black/85 flex flex-col items-center justify-center p-6 select-none" style={{ zIndex: 9500 }} onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-label="图片预览" className="fixed inset-0 bg-black/85 flex flex-col items-center justify-center p-3 sm:p-6 select-none" style={{ zIndex: 9500 }} onClick={onClose}>
       {failedUrl === image.url ? (
         <div className="flex flex-col items-center gap-3 p-8 text-white/75" onClick={e => e.stopPropagation()} role="status">
           <ImageOff size={36} aria-hidden="true" />
@@ -50,20 +50,20 @@ export const Lightbox: React.FC<LightboxProps> = ({ images, index, onIndex, onCl
         />
       )}
       {(image.caption || count > 1) && (
-        <p className="mt-4 text-sm text-white/85 text-center" onClick={e => e.stopPropagation()}>
+        <p className="mt-4 px-4 text-sm text-white/85 text-center break-words max-w-full" onClick={e => e.stopPropagation()}>
           {image.caption}
-          {count > 1 && <span className="ml-3 text-white/50 tnum">{index + 1} / {count}</span>}
+          {count > 1 && <span className="ml-3 text-white/50 tnum whitespace-nowrap">{index + 1} / {count}</span>}
         </p>
       )}
-      <button type="button" title="关闭" onClick={onClose} className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+      <button type="button" title="关闭" aria-label="关闭" onClick={onClose} className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
         <X size={22} />
       </button>
       {count > 1 && (
         <>
-          <button type="button" title="上一张" onClick={e => { e.stopPropagation(); go(-1) }} className={`${arrow} left-4`}>
+          <button type="button" title="上一张" aria-label="上一张" onClick={e => { e.stopPropagation(); go(-1) }} className={`${arrow} left-2 sm:left-4`}>
             <ChevronLeft size={24} />
           </button>
-          <button type="button" title="下一张" onClick={e => { e.stopPropagation(); go(1) }} className={`${arrow} right-4`}>
+          <button type="button" title="下一张" aria-label="下一张" onClick={e => { e.stopPropagation(); go(1) }} className={`${arrow} right-2 sm:right-4`}>
             <ChevronRight size={24} />
           </button>
         </>

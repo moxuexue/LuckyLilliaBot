@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { readLocalPackage } from './archive'
@@ -78,7 +78,9 @@ export class GitHubPackages {
   }
 
   private async inspect(entry: CatalogEntry, version: PackageVersion, data: Buffer): Promise<PackageSource> {
-    const directory = await mkdtemp(path.join(tmpdir(), 'luckylillia-github-'))
+    const base = tempRoot()
+    await mkdir(base, { recursive: true })
+    const directory = await mkdtemp(path.join(base, 'luckylillia-github-'))
     try {
       const archive = path.join(directory, 'plugin.tgz')
       await writeFile(archive, data)
@@ -91,4 +93,14 @@ export class GitHubPackages {
       await rm(directory, { recursive: true, force: true })
     }
   }
+}
+
+function tempRoot(): string {
+  if (process.platform === 'android' && !process.env.TMPDIR && !process.env.TMP && !process.env.TEMP) {
+    const temp = process.env.LLBOT_TEMP_DIR?.trim()
+    if (temp) return path.resolve(temp)
+    const data = process.env.LLBOT_DATA_DIR?.trim()
+    return path.join(data ? path.resolve(data) : path.resolve('data'), 'temp')
+  }
+  return tmpdir()
 }

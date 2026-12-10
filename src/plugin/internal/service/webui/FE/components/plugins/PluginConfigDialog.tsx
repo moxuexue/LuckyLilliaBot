@@ -156,13 +156,13 @@ const PluginConfigDialog: React.FC<PluginConfigDialogProps> = ({ plugin: opened,
   return (
     <Portal lockScroll>
       {/* A click outside does not close it, or a stray one would drop what was being edited */}
-      <div className="fixed inset-0 scrim flex items-center justify-center p-4" style={{ zIndex: 9000 }}>
+      <div className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4" style={{ zIndex: 9000 }}>
         <div className="glass glass-thick r-window glass-pop w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
-          <div className="flex items-center justify-between p-6 hairline-b shrink-0">
+          <div className="flex items-center justify-between gap-2 p-4 sm:p-6 hairline-b shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <PluginIcon plugin={plugin} className="w-10 h-10 rounded-xl" fill="gradient-primary-br text-white" size={20} />
               <div className="min-w-0">
-                <h3 className="text-lg font-semibold text-theme break-words">{pluginTitle(plugin)} 配置</h3>
+                <h3 className="text-base sm:text-lg font-semibold text-theme break-words [overflow-wrap:anywhere]">{pluginTitle(plugin)} 配置</h3>
                 {!plugin.builtin && (
                   <p className="text-xs text-theme-hint break-all">
                     {plugin.name}{plugin.version ? ` · v${plugin.version}` : ''}{removable ? ` · #${plugin.id}` : ''}
@@ -170,10 +170,10 @@ const PluginConfigDialog: React.FC<PluginConfigDialogProps> = ({ plugin: opened,
                 )}
               </div>
             </div>
-            <button onClick={onClose} className="text-theme-hint hover:text-theme"><X size={24} /></button>
+            <button onClick={onClose} aria-label="关闭" className="p-1 shrink-0 text-theme-hint hover:text-theme"><X size={22} /></button>
           </div>
 
-          <div className="p-6 min-h-0 overflow-y-auto overscroll-contain flex-1 space-y-6">
+          <div className="p-4 sm:p-6 min-h-0 overflow-y-auto overscroll-contain flex-1 space-y-6">
             <DependencyList plugin={plugin} plugins={plugins} />
             {!plugin.builtin && (
               <details key={plugin.id} className="group">
@@ -188,11 +188,11 @@ const PluginConfigDialog: React.FC<PluginConfigDialogProps> = ({ plugin: opened,
               </details>
             )}
             {!ready && <div className="flex justify-center py-10"><Loader2 size={32} className="animate-spin text-pink-500" /></div>}
-            {ready && loadError && <p className="text-sm text-red-500">加载配置失败：{loadError}</p>}
+            {ready && loadError && <p className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">加载配置失败：{loadError}</p>}
             {settingsPage && (
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-theme-item text-sm">
-                <p className="flex-1 text-theme-secondary">它的设置在自己的页面里</p>
-                <button type="button" onClick={() => { onClose(); window.location.hash = settingsPage }} className="btn-glass text-sm flex-shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 rounded-xl bg-theme-item text-sm">
+                <p className="flex-1 min-w-0 text-theme-secondary">它的设置在自己的页面里</p>
+                <button type="button" onClick={() => { onClose(); window.location.hash = settingsPage }} className="btn-glass text-sm self-end sm:self-auto whitespace-nowrap flex-shrink-0">
                   打开设置页
                 </button>
               </div>
@@ -201,8 +201,8 @@ const PluginConfigDialog: React.FC<PluginConfigDialogProps> = ({ plugin: opened,
             {ready && hasLayout && <SlotLayoutSettings layout={layout} plugins={plugins} saving={saving} />}
             {ready && !loadError && configurable && (
               <div className="space-y-5">
-                {clientError && <p className="text-xs text-amber-600 dark:text-amber-400">插件自己的界面没能加载，先用通用表单：{clientError}</p>}
-                {errors[''] && <p className="text-sm text-red-500">{errors['']}</p>}
+                {clientError && <p className="text-xs text-amber-600 dark:text-amber-400 break-words [overflow-wrap:anywhere]">插件自己的界面没能加载，先用通用表单：{clientError}</p>}
+                {errors[''] && <p className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">{errors['']}</p>}
                 {Editor ? (
                   <PluginBoundary owner={plugin.name} failure={{ key: `${plugin.name}|config`, where: '配置编辑器' }}>
                     <Editor value={value} onChange={setValue} schema={schema} defaults={defaults} errors={errors} />
@@ -218,16 +218,16 @@ const PluginConfigDialog: React.FC<PluginConfigDialogProps> = ({ plugin: opened,
             )}
           </div>
 
-          <div className="flex items-center justify-between p-6 hairline-t shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-4 sm:p-6 hairline-t shrink-0">
             {removable ? (
-              <button onClick={remove} className="px-5 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-medium transition-colors flex items-center gap-2">
-                <Trash2 size={18} />删除此实例
+              <button onClick={remove} className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-sm sm:text-base font-medium transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0">
+                <Trash2 size={17} />删除此实例
               </button>
             ) : <div />}
-            <div className="flex items-center gap-3">
-              <button onClick={onClose} className="px-6 py-2.5 text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors">取消</button>
+            <div className="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
+              <button onClick={onClose} className="px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-base text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors whitespace-nowrap shrink-0">取消</button>
               {((configurable && !loadError) || hasLayout || !plugin.builtin) && (
-                <button onClick={save} disabled={!ready || saving || (!configurable && !scopeChanged && !layout.changed)} className="btn-primary flex items-center gap-2">
+                <button onClick={save} disabled={!ready || saving || (!configurable && !scopeChanged && !layout.changed)} className="btn-primary inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                   {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                   保存
                 </button>

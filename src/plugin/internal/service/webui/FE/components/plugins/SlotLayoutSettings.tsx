@@ -77,7 +77,7 @@ export function useSlotLayoutSettings(owner: string, plugins: PluginStatus[]) {
   return { sections, patch, changed: Object.keys(patch).length > 0, move, toggle, reset }
 }
 
-const arrow = 'p-1.5 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none'
+const arrow = 'p-1 sm:p-1.5 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none'
 
 const SlotLayoutSettings: React.FC<{
   layout: ReturnType<typeof useSlotLayoutSettings>
@@ -91,9 +91,9 @@ const SlotLayoutSettings: React.FC<{
     {layout.sections.map(({ slot, rows, shown, atDefault }) => (
       <section key={slot.name} className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h4 className="text-sm font-semibold text-theme">{slot.title}</h4>
+          <h4 className="text-sm font-semibold text-theme min-w-0 truncate">{slot.title}</h4>
           <button type="button" onClick={() => layout.reset(slot.name)} disabled={saving || atDefault}
-            className="inline-flex items-center gap-1.5 text-xs text-theme-secondary hover:text-theme disabled:opacity-40 disabled:pointer-events-none">
+            className="inline-flex items-center gap-1.5 text-xs text-theme-secondary hover:text-theme whitespace-nowrap shrink-0 disabled:opacity-40 disabled:pointer-events-none">
             <RotateCcw size={14} />恢复默认
           </button>
         </div>
@@ -121,7 +121,7 @@ const SlotLayoutSettings: React.FC<{
                   if (from >= 0) layout.move(slot.name, from, index)
                   endDrag()
                 }}
-                className={'flex items-center gap-2 px-2 py-2.5 r-control transition-colors ' + (target === key ? 'bg-pink-500/10 ring-1 ring-pink-400/50' : '')}>
+                className={'flex items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2 py-2.5 r-control transition-colors ' + (target === key ? 'bg-pink-500/10 ring-1 ring-pink-400/50' : '')}>
                 <span draggable={!saving} title="拖动调整顺序" aria-hidden="true"
                   onDragStart={event => {
                     event.dataTransfer.setData('text/plain', key)
@@ -129,7 +129,7 @@ const SlotLayoutSettings: React.FC<{
                     setDragging({ slot: slot.name, key })
                   }}
                   onDragEnd={endDrag}
-                  className="shrink-0 p-1 text-theme-hint cursor-grab active:cursor-grabbing">
+                  className="shrink-0 p-0.5 sm:p-1 text-theme-hint cursor-grab active:cursor-grabbing">
                   <GripVertical size={16} />
                 </span>
                 <Icon size={18} className={'shrink-0 text-theme-secondary ' + (hidden ? 'opacity-50' : '')} />

@@ -16,10 +16,10 @@ const SidebarSettings: React.FC = () => {
   return (
     <div className="flex items-center gap-3">
       <PanelLeft size={18} className="text-theme-muted flex-shrink-0" />
-      <span className="flex-1 text-sm text-theme">
+      <span className="flex-1 min-w-0 text-sm text-theme">
         显示 {pages.length - hidden} 个页面{hidden > 0 && `，隐藏了 ${hidden} 个`}
       </span>
-      <button type="button" onClick={() => setOpen(true)} className="btn-glass text-sm px-4 py-1.5 flex-shrink-0">调整</button>
+      <button type="button" onClick={() => setOpen(true)} className="btn-glass text-sm px-4 py-1.5 whitespace-nowrap flex-shrink-0">调整</button>
       {open && <SidebarDialog onClose={() => setOpen(false)} />}
     </div>
   )

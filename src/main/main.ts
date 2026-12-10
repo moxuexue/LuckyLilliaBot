@@ -48,16 +48,16 @@ function applyLogLevel(ctx: Context): void {
 
 async function onLoad() {
   if (!existsSync(LOG_DIR)) {
-    mkdirSync(LOG_DIR)
+    mkdirSync(LOG_DIR, { recursive: true })
   }
 
   if (!existsSync(TEMP_DIR)) {
-    mkdirSync(TEMP_DIR)
+    mkdirSync(TEMP_DIR, { recursive: true })
   }
 
   const pluginDir = path.join(DATA_DIR, 'plugins')
   if (!existsSync(pluginDir)) {
-    mkdirSync(pluginDir)
+    mkdirSync(pluginDir, { recursive: true })
   }
 
   const ctx = new Context()

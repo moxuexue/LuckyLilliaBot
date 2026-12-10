@@ -362,8 +362,12 @@ function hasScripts(manifest: PackageManifest): boolean {
   return !!(scripts.preinstall || scripts.install || scripts.postinstall)
 }
 
-function fitsPlatform(manifest: PackageVersion): boolean {
-  return fits(manifest.os, process.platform) && fits(manifest.cpu, process.arch) && (process.platform !== 'linux' || fits(manifest.libc, libc()))
+export function fitsPlatform(
+  manifest: Pick<PackageVersion, 'os' | 'cpu' | 'libc'>,
+  platform: string = process.platform,
+  arch: string = process.arch,
+): boolean {
+  return fits(manifest.os, platform) && fits(manifest.cpu, arch) && (platform !== 'linux' || fits(manifest.libc, libc()))
 }
 
 /** npm's `os` / `cpu` / `libc` lists: names, or `!name` to exclude one */

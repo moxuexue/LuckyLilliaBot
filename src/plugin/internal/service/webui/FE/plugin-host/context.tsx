@@ -212,8 +212,8 @@ export class PluginBoundary extends React.Component<BoundaryProps, { error: Erro
       }
       return (
         <div className="card p-4 text-sm space-y-2">
-          <p className="text-red-500">{text}</p>
-          <button type="button" onClick={this.retry} className="btn-glass text-xs px-3 py-1.5">重试</button>
+          <p className="text-red-500 break-words [overflow-wrap:anywhere]">{text}</p>
+          <button type="button" onClick={this.retry} className="btn-glass text-xs px-3 py-1.5 whitespace-nowrap">重试</button>
         </div>
       )
     }

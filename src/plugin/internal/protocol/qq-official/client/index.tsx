@@ -23,34 +23,48 @@ const QQOfficialSettings: React.FC<{ onComplete: () => void; onOpenCapabilities:
   )
 
   return (
-    <div className="card p-6">
-      <div className="flex flex-wrap items-center gap-3 mb-6">
-        <div className="w-12 h-12 rounded-xl gradient-primary-br flex items-center justify-center shrink-0">
-          <Bot size={24} className="text-white" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h3 className="text-lg font-semibold text-theme">QQ 官方机器人</h3>
-            <ConnectionStatus />
+    <div className="card p-4 sm:p-6">
+      <div className="mb-6 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-3">
+        <div className="flex items-center gap-3 min-w-0 sm:flex-1">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl gradient-primary-br flex items-center justify-center shrink-0">
+            <Bot size={22} className="text-white" />
           </div>
-          <p className="text-sm text-theme-secondary">
-            接入 QQ 开放平台的官方机器人，
-            <button
-              type="button"
-              onClick={onOpenCapabilities}
-              className="text-pink-500 hover:underline font-medium"
-            >
-              查看QQ官方机器人能力
-            </button>
-          </p>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <h3 className="text-base sm:text-lg font-semibold text-theme">QQ 官方机器人</h3>
+              <ConnectionStatus />
+            </div>
+            <p className="hidden sm:block text-sm text-theme-secondary">
+              接入 QQ 开放平台的官方机器人，
+              <button
+                type="button"
+                onClick={onOpenCapabilities}
+                className="text-pink-500 hover:underline font-medium"
+              >
+                查看QQ官方机器人能力
+              </button>
+            </p>
+          </div>
         </div>
-        <a href="https://q.qq.com/qqbot/" target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm text-pink-500 hover:underline">
-          <ExternalLink size={16} />开放平台
-        </a>
+        <p className="sm:hidden text-sm text-theme-secondary leading-relaxed">
+          接入 QQ 开放平台的官方机器人，
+          <button
+            type="button"
+            onClick={onOpenCapabilities}
+            className="text-pink-500 hover:underline font-medium"
+          >
+            查看QQ官方机器人能力
+          </button>
+        </p>
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:ml-auto shrink-0">
+          <a href="https://q.qq.com/qqbot/" target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-500/10 sm:bg-transparent hover:bg-pink-500/15 dark:hover:bg-pink-900/30 text-xs sm:text-sm font-medium text-pink-500 transition-colors whitespace-nowrap shrink-0">
+            <ExternalLink size={15} className="shrink-0" />开放平台
+          </a>
+        </div>
       </div>
       {config.error ? (
-        <p role="alert" className="text-sm text-red-500">加载配置失败：{config.error}</p>
+        <p role="alert" className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">加载配置失败：{config.error}</p>
       ) : !config.value ? (
         <div className="flex justify-center py-10"><Loader2 size={32} className="animate-spin text-pink-500" /></div>
       ) : (
@@ -59,9 +73,9 @@ const QQOfficialSettings: React.FC<{ onComplete: () => void; onOpenCapabilities:
             {([['qr', '手机 QQ 扫码配置', QrCode], ['manual', '手动配置', KeyRound]] as const).map(([value, label, Icon]) => (
               <button key={value} type="button" role="tab" aria-selected={mode === value}
                 id={'qq-config-' + value} aria-controls={'qq-config-panel-' + value} onClick={() => setMode(value)}
-                className={'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ' + (mode === value
+                className={'inline-flex items-center gap-1.5 sm:gap-2 rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ' + (mode === value
                   ? 'bg-pink-500 text-white' : 'bg-theme-item text-theme-secondary hover:bg-theme-input')}>
-                <Icon size={17} />{label}
+                <Icon size={16} className="shrink-0" />{label}
               </button>
             ))}
           </div>
@@ -83,7 +97,7 @@ const QQOfficialSettings: React.FC<{ onComplete: () => void; onOpenCapabilities:
                 </details>
                 <div className="mt-6 flex justify-end">
                   <button type="button" onClick={() => config.save()} disabled={config.saving}
-                    className="btn-primary inline-flex items-center gap-2">
+                    className="btn-primary inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                     {config.saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                     {config.saving ? '保存中…' : '保存配置'}
                   </button>

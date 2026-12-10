@@ -74,8 +74,8 @@ const LogFileSwitch: React.FC = () => {
     <div className="flex items-center gap-2 pt-4 text-xs text-theme-muted">
       {error ? (
         <>
-          <span role="alert" className="min-w-0 flex-1 break-words text-red-500">{error}</span>
-          <button className="btn-glass px-3 py-1.5 flex-shrink-0" onClick={() => { setError(null); setReload(value => value + 1) }}>重试</button>
+          <span role="alert" className="min-w-0 flex-1 break-words [overflow-wrap:anywhere] text-red-500">{error}</span>
+          <button className="btn-glass px-3 py-1.5 whitespace-nowrap flex-shrink-0" onClick={() => { setError(null); setReload(value => value + 1) }}>重试</button>
         </>
       ) : <><Loader2 size={16} className="animate-spin flex-shrink-0" />正在加载日志设置…</>}
     </div>
@@ -94,23 +94,25 @@ const LogFileSwitch: React.FC = () => {
       </summary>
       {expanded && (!settings ? loading : (
         <div className="space-y-4 pt-4" aria-busy={busy}>
-          <div className="flex items-center gap-3">
-            <ListFilter size={16} className="text-theme-muted flex-shrink-0" />
-            <div className="flex-1 min-w-0">
-              <span className="text-sm text-theme">日志级别</span>
-              <p className="mt-1 text-xs text-theme-muted">记录所选级别及更严重的日志，修改立即生效，适用于日志页、控制台和日志文件。</p>
-              {lockedHint && (
-                <p className="mt-1 flex items-start gap-1 text-xs text-amber-600 dark:text-amber-400">
-                  <Lock size={12} className="mt-0.5 flex-shrink-0" /><span className="min-w-0 break-words">{lockedHint}</span>
-                </p>
-              )}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+            <div className="flex items-start sm:items-center gap-3 flex-1 min-w-0">
+              <ListFilter size={16} className="text-theme-muted flex-shrink-0 mt-0.5 sm:mt-0" />
+              <div className="flex-1 min-w-0">
+                <span className="text-sm text-theme">日志级别</span>
+                <p className="mt-1 text-xs text-theme-muted">记录所选级别及更严重的日志，修改立即生效，适用于日志页、控制台和日志文件。</p>
+                {lockedHint && (
+                  <p className="mt-1 flex items-start gap-1 text-xs text-amber-600 dark:text-amber-400">
+                    <Lock size={12} className="mt-0.5 flex-shrink-0" /><span className="min-w-0 break-words [overflow-wrap:anywhere]">{lockedHint}</span>
+                  </p>
+                )}
+              </div>
             </div>
             <SelectInput<LogLevel>
               value={settings.logLevel}
               options={LEVELS}
               disabled={busy || !!settings.lockedBy}
               onChange={next => { if (next !== settings.logLevel) void save({ logLevel: next }, '日志级别已生效') }}
-              className="w-24 flex-shrink-0 text-sm"
+              className="w-full sm:w-28 flex-shrink-0 text-sm"
             />
           </div>
           <div className="flex items-center gap-3">

@@ -131,17 +131,17 @@ const WebuiSettings: React.FC = () => {
         {portLock && <LockedHint text={lockedBy(portLock)} />}
       </div>
       {changed && (
-        <div className='flex items-center justify-end gap-3'>
+        <div className='flex flex-col sm:flex-row sm:items-center justify-end gap-2 sm:gap-3'>
           <span className='text-xs text-theme-muted'>{managed ? '保存后网关会重新监听' : '保存后 WebUI 会重新启动'}</span>
-          <button onClick={save} disabled={saving || !(port >= 1 && port <= 65535)} className='btn-primary text-sm px-4 py-1.5 flex items-center gap-1.5'>
+          <button onClick={save} disabled={saving || !(port >= 1 && port <= 65535)} className='btn-primary text-sm px-4 py-1.5 inline-flex items-center gap-1.5 self-end sm:self-auto whitespace-nowrap shrink-0'>
             {saving && <Loader2 size={16} className='animate-spin' />}保存
           </button>
         </div>
       )}
       <div className='flex items-center gap-3'>
         <KeyRound size={18} className='text-theme-muted flex-shrink-0' />
-        <span className='flex-1 text-sm text-theme'>{managed ? '统一访问密码' : '访问密码'}</span>
-        <button onClick={() => setChangingPassword(true)} className='btn-glass text-sm px-4 py-1.5'>修改密码</button>
+        <span className='flex-1 min-w-0 text-sm text-theme'>{managed ? '统一访问密码' : '访问密码'}</span>
+        <button onClick={() => setChangingPassword(true)} className='btn-glass text-sm px-4 py-1.5 whitespace-nowrap shrink-0'>修改密码</button>
       </div>
       <ChangePasswordDialog
         visible={changingPassword}

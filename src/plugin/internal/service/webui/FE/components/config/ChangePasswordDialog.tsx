@@ -83,32 +83,33 @@ const ChangePasswordDialog: React.FC<ChangePasswordDialogProps> = ({ visible, on
   return (
     <Portal>
       <div
-        className="fixed inset-0 scrim flex items-center justify-center p-4"
+        className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4"
         style={{ zIndex: 10001 }}
       >
-        <div className="glass glass-thick r-window glass-pop w-full max-w-md">
+        <div className="glass glass-thick r-window glass-pop w-full max-w-md max-h-[90vh] overflow-y-auto">
           {/* Header */}
-          <div className="flex items-center gap-3 p-6 hairline-b">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+          <div className="flex items-center gap-3 p-4 sm:p-6 hairline-b">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
               <Lock size={20} className="text-white" />
             </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-semibold text-theme">修改 WebUI 密码</h3>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-lg sm:text-xl font-semibold text-theme truncate">修改 WebUI 密码</h3>
               <p className="text-sm text-theme-secondary mt-0.5">请输入新密码</p>
             </div>
             <button
               onClick={onClose}
-              className="text-theme-hint hover:text-theme transition-colors"
+              aria-label="关闭"
+              className="p-1 shrink-0 text-theme-hint hover:text-theme transition-colors"
             >
-              <X size={24} />
+              <X size={22} />
             </button>
           </div>
 
           {/* Body */}
-          <div className="p-6 space-y-4">
+          <div className="p-4 sm:p-6 space-y-4">
             {/* 错误提示 */}
             {error && (
-              <div className="p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm">
+              <div className="p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm break-words [overflow-wrap:anywhere]">
                 {error}
               </div>
             )}
@@ -173,18 +174,18 @@ const ChangePasswordDialog: React.FC<ChangePasswordDialogProps> = ({ visible, on
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-end gap-3 p-6 hairline-t">
+          <div className="flex items-center justify-end gap-2.5 sm:gap-3 p-4 sm:p-6 hairline-t">
             <button
               onClick={onClose}
               disabled={loading}
-              className="btn-glass disabled:opacity-50"
+              className="btn-glass whitespace-nowrap shrink-0 disabled:opacity-50"
             >
               取消
             </button>
             <button
               onClick={handleConfirm}
               disabled={loading || !newPassword.trim() || !confirmPassword.trim()}
-              className="px-6 py-2.5 btn-primary font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-5 sm:px-6 py-2.5 btn-primary font-medium transition-all whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? '修改中...' : '确定修改'}
             </button>

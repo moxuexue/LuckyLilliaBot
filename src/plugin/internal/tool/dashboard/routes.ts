@@ -31,15 +31,17 @@ export function createDashboardRoutes(ctx: Context): Hono {
   router.get('/dashboard/stats', async (c) => {
     try {
       const botTotalMem = os.totalmem()
-      const cpuCores = os.cpus().length
+      // On Android (SELinux blocks /proc/stat), os.cpus() can be empty; availableParallelism() still works.
+      const cpuCores = os.cpus().length || os.availableParallelism() || 1
       const memUsage = process.memoryUsage()
       const cpuUsage = process.cpuUsage()
-      const botCpuPercent = ((cpuUsage.user + cpuUsage.system) / 1000000 / process.uptime() / cpuCores) * 100
-      const botMemoryPercent = (memUsage.rss / botTotalMem) * 100
+      const uptime = process.uptime()
+      const botCpuPercent = uptime > 0 ? ((cpuUsage.user + cpuUsage.system) / 1000000 / uptime / cpuCores) * 100 : 0
+      const botMemoryPercent = botTotalMem > 0 ? (memUsage.rss / botTotalMem) * 100 : 0
 
       const sysTotalMem = os.totalmem()
       const sysUsedMem = sysTotalMem - os.freemem()
-      const sysMemPercent = (sysUsedMem / sysTotalMem) * 100
+      const sysMemPercent = sysTotalMem > 0 ? (sysUsedMem / sysTotalMem) * 100 : 0
       const sysCpuPercent = await sampleSystemCpuPercent()
 
       return c.json({

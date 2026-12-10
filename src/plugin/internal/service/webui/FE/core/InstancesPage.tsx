@@ -265,25 +265,25 @@ const InstancesPage: React.FC = () => {
           <span>当前地址对应的实例「{current}」不存在，可在下方切换其他实例或新建实例。</span>
         </div>
       )}
-      <div className="card p-6 flex flex-wrap items-center gap-4">
-        <div className="flex items-center gap-4 flex-1 min-w-[220px]">
-          <div className="w-12 h-12 rounded-xl gradient-primary-br flex items-center justify-center flex-shrink-0">
-            <Server size={24} className="text-white" />
+      <div className="card p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl gradient-primary-br flex items-center justify-center flex-shrink-0">
+            <Server size={22} className="text-white" />
           </div>
-          <div className="min-w-0">
-            <h2 className="text-lg font-semibold text-theme">实例管理</h2>
-            <p className="text-sm text-theme-secondary">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-base sm:text-lg font-semibold text-theme">实例管理</h2>
+            <p className="text-xs sm:text-sm text-theme-secondary break-words">
               共 {instances.length} 个实例，{runningCount} 个运行中
               {current ? ` · 当前实例：${current}` : ''}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 ml-auto">
+        <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto shrink-0">
           <button
             type="button"
             onClick={handleRefresh}
             disabled={refreshing}
-            className="btn-glass text-sm px-3.5 py-2 flex items-center gap-1.5"
+            className="btn-glass text-sm px-3.5 py-2 flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <RefreshCw size={16} className={refreshing ? 'animate-spin' : ''} />刷新
           </button>
@@ -296,7 +296,7 @@ const InstancesPage: React.FC = () => {
               setCreateError('')
               setShowCreate(true)
             }}
-            className="btn-primary text-sm px-4 py-2 flex items-center gap-1.5"
+            className="btn-primary text-sm px-4 py-2 flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <Plus size={16} />新建实例
           </button>
@@ -340,33 +340,33 @@ const InstancesPage: React.FC = () => {
             return (
               <div
                 key={inst.name}
-                className={`card p-5 flex flex-col gap-4 ${isCurrent ? 'ring-1 ring-pink-500/40' : ''}`}
+                className={`card p-4 sm:p-5 flex flex-col gap-4 ${isCurrent ? 'ring-1 ring-pink-500/40' : ''}`}
               >
                 <div className="flex items-start gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-base font-semibold text-theme truncate">{inst.name}</h3>
+                      <h3 className="text-base font-semibold text-theme truncate max-w-full">{inst.name}</h3>
                       {isCurrent && (
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-600 dark:text-pink-400 font-medium">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-600 dark:text-pink-400 font-medium whitespace-nowrap">
                           当前
                         </span>
                       )}
                       {inst.isDefault && (
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-theme-item text-theme-secondary font-medium">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-theme-item text-theme-secondary font-medium whitespace-nowrap">
                           默认
                         </span>
                       )}
-                      <span className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium ${style.badge}`}>
+                      <span className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap ${style.badge}`}>
                         {style.spin
                           ? <Loader2 size={12} className="animate-spin" />
                           : <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />}
                         {style.label}
                       </span>
                     </div>
-                    <div className="text-xs text-theme-muted mt-1.5 flex items-center gap-3 flex-wrap">
-                      <span>路径：{instanceHref(inst.name)}</span>
-                      {inst.pid && <span>PID {inst.pid}</span>}
-                      {uptime && <span>已运行 {uptime}</span>}
+                    <div className="text-xs text-theme-muted mt-1.5 flex items-center gap-x-3 gap-y-1 flex-wrap">
+                      <span className="break-all">路径：{instanceHref(inst.name)}</span>
+                      {inst.pid && <span className="whitespace-nowrap">PID {inst.pid}</span>}
+                      {uptime && <span className="whitespace-nowrap">已运行 {uptime}</span>}
                     </div>
                   </div>
 
@@ -403,13 +403,13 @@ const InstancesPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 flex-wrap pt-1 hairline-t">
+                <div className="flex items-center gap-2 flex-wrap pt-2 hairline-t">
                   {inst.phase === 'running' ? (
                     !isCurrent && (
                       <button
                         type="button"
                         onClick={() => switchTo(inst.name)}
-                        className="btn-primary text-sm px-3.5 py-1.5 inline-flex items-center gap-1.5"
+                        className="btn-primary text-sm px-3.5 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                       >
                         切换进入<ArrowRight size={15} />
                       </button>
@@ -419,13 +419,13 @@ const InstancesPage: React.FC = () => {
                       type="button"
                       disabled={Boolean(pending)}
                       onClick={() => void runAction(inst.name, 'start', () => startInstance(inst.name), `正在启动 ${inst.name}`)}
-                      className="btn-primary text-sm px-3.5 py-1.5 inline-flex items-center gap-1.5 disabled:opacity-60"
+                      className="btn-primary text-sm px-3.5 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-60"
                     >
                       {pending === 'start' ? <Loader2 size={15} className="animate-spin" /> : <Play size={15} />}
                       启动
                     </button>
                   ) : (
-                    <span className="text-xs text-theme-muted px-2 py-1.5 inline-flex items-center gap-1.5">
+                    <span className="text-xs text-theme-muted px-2 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap">
                       <Loader2 size={14} className="animate-spin" />
                       {inst.phase === 'starting' ? '等待就绪…' : '正在停止…'}
                     </span>
@@ -437,7 +437,7 @@ const InstancesPage: React.FC = () => {
                         type="button"
                         disabled={Boolean(pending)}
                         onClick={() => void runAction(inst.name, 'restart', () => restartInstance(inst.name), `正在重启 ${inst.name}`)}
-                        className="btn-glass text-sm px-3 py-1.5 inline-flex items-center gap-1.5 disabled:opacity-60"
+                        className="btn-glass text-sm px-3 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-60"
                       >
                         {pending === 'restart' ? <Loader2 size={14} className="animate-spin" /> : <RotateCw size={14} />}
                         重启
@@ -446,7 +446,7 @@ const InstancesPage: React.FC = () => {
                         type="button"
                         disabled={Boolean(pending)}
                         onClick={() => void runAction(inst.name, 'stop', () => stopInstance(inst.name), `已停止 ${inst.name}`)}
-                        className="btn-glass text-sm px-3 py-1.5 inline-flex items-center gap-1.5 text-red-600 dark:text-red-400 disabled:opacity-60"
+                        className="btn-glass text-sm px-3 py-1.5 inline-flex items-center gap-1.5 text-red-600 dark:text-red-400 whitespace-nowrap shrink-0 disabled:opacity-60"
                       >
                         {pending === 'stop' ? <Loader2 size={14} className="animate-spin" /> : <Square size={14} />}
                         停止
@@ -503,17 +503,17 @@ const InstancesPage: React.FC = () => {
               role="dialog"
               aria-modal="true"
               aria-labelledby="create-instance-title"
-              className="relative glass glass-thick glass-dense r-window glass-pop w-full max-w-md"
+              className="relative glass glass-thick glass-dense r-window glass-pop w-full max-w-md max-h-[90vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between p-5 hairline-b">
+              <div className="flex items-center justify-between gap-2 p-4 sm:p-5 hairline-b">
                 <h3 id="create-instance-title" className="text-lg font-semibold text-theme">新建实例</h3>
-                <button type="button" onClick={() => !creating && setShowCreate(false)} className="text-theme-hint hover:text-theme">
+                <button type="button" onClick={() => !creating && setShowCreate(false)} aria-label="关闭" className="p-1 shrink-0 text-theme-hint hover:text-theme">
                   <X size={20} />
                 </button>
               </div>
-              <div className="p-5 space-y-4">
+              <div className="p-4 sm:p-5 space-y-4">
                 {createError && (
-                  <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm">
+                  <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm break-words [overflow-wrap:anywhere]">
                     {createError}
                   </div>
                 )}
@@ -537,7 +537,7 @@ const InstancesPage: React.FC = () => {
                     type="checkbox"
                     checked={createAutostart}
                     onChange={e => setCreateAutostart(e.target.checked)}
-                    className="rounded border-theme-divider accent-pink-500"
+                    className="rounded border-theme-divider accent-pink-500 shrink-0"
                   />
                   <span>随管理器一起自动启动</span>
                 </label>
@@ -546,16 +546,16 @@ const InstancesPage: React.FC = () => {
                     type="checkbox"
                     checked={createStartNow}
                     onChange={e => setCreateStartNow(e.target.checked)}
-                    className="rounded border-theme-divider accent-pink-500"
+                    className="rounded border-theme-divider accent-pink-500 shrink-0"
                   />
                   <span>创建后立即启动</span>
                 </label>
               </div>
-              <div className="flex justify-end gap-2.5 p-5 hairline-t">
-                <button type="button" disabled={creating} onClick={() => setShowCreate(false)} className="btn-glass px-4 py-2 text-sm">
+              <div className="flex justify-end gap-2.5 p-4 sm:p-5 hairline-t">
+                <button type="button" disabled={creating} onClick={() => setShowCreate(false)} className="btn-glass px-4 py-2 text-sm whitespace-nowrap shrink-0">
                   取消
                 </button>
-                <button type="submit" disabled={creating || !createName.trim()} className="btn-primary px-5 py-2 text-sm inline-flex items-center gap-1.5 disabled:opacity-50">
+                <button type="submit" disabled={creating || !createName.trim()} className="btn-primary px-5 py-2 text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50">
                   {creating && <Loader2 size={15} className="animate-spin" />}创建
                 </button>
               </div>
@@ -577,23 +577,23 @@ const InstancesPage: React.FC = () => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="rename-instance-title"
-                className="relative glass glass-thick glass-dense r-window glass-pop w-full max-w-md"
+                className="relative glass glass-thick glass-dense r-window glass-pop w-full max-w-md max-h-[90vh] overflow-y-auto"
               >
-                <div className="flex items-center justify-between p-5 hairline-b">
-                  <h3 id="rename-instance-title" className="text-lg font-semibold text-theme">重命名实例「{renamingTarget.name}」</h3>
-                  <button type="button" onClick={() => !renaming && setRenamingTarget(null)} className="text-theme-hint hover:text-theme">
+                <div className="flex items-start justify-between gap-2 p-4 sm:p-5 hairline-b">
+                  <h3 id="rename-instance-title" className="text-base sm:text-lg font-semibold text-theme min-w-0 break-words [overflow-wrap:anywhere]">重命名实例「{renamingTarget.name}」</h3>
+                  <button type="button" onClick={() => !renaming && setRenamingTarget(null)} aria-label="关闭" className="p-1 shrink-0 text-theme-hint hover:text-theme">
                     <X size={20} />
                   </button>
                 </div>
-                <div className="p-5 space-y-3">
+                <div className="p-4 sm:p-5 space-y-3">
                   {renamingActive && (
                     <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs leading-relaxed">
                       <AlertCircle size={15} className="flex-shrink-0 mt-0.5" />
-                      <span>该实例当前正在运行，重命名会先停止实例、迁移数据目录，然后自动重新启动。</span>
+                      <span className="min-w-0 flex-1">该实例当前正在运行，重命名会先停止实例、迁移数据目录，然后自动重新启动。</span>
                     </div>
                   )}
                   {renameError && (
-                    <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm">
+                    <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm break-words [overflow-wrap:anywhere]">
                       {renameError}
                     </div>
                   )}
@@ -609,14 +609,14 @@ const InstancesPage: React.FC = () => {
                       autoFocus
                       className="input-field"
                     />
-                    <p className="text-xs text-theme-muted mt-1.5">会同步移动 data/instances/{renamingTarget.name} 目录</p>
+                    <p className="text-xs text-theme-muted mt-1.5 break-all">会同步移动 data/instances/{renamingTarget.name} 目录</p>
                   </div>
                 </div>
-                <div className="flex justify-end gap-2.5 p-5 hairline-t">
-                  <button type="button" disabled={renaming} onClick={() => setRenamingTarget(null)} className="btn-glass px-4 py-2 text-sm">
+                <div className="flex justify-end gap-2.5 p-4 sm:p-5 hairline-t">
+                  <button type="button" disabled={renaming} onClick={() => setRenamingTarget(null)} className="btn-glass px-4 py-2 text-sm whitespace-nowrap shrink-0">
                     取消
                   </button>
-                  <button type="submit" disabled={renaming || !renameValue.trim()} className="btn-primary px-5 py-2 text-sm inline-flex items-center gap-1.5 disabled:opacity-50">
+                  <button type="submit" disabled={renaming || !renameValue.trim()} className="btn-primary px-5 py-2 text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50">
                     {renaming && <Loader2 size={15} className="animate-spin" />}
                     {renamingActive ? '重命名并重启' : '确认重命名'}
                   </button>
@@ -635,26 +635,26 @@ const InstancesPage: React.FC = () => {
           <Portal>
             <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
               <div className="absolute inset-0 scrim" onClick={() => !deleting && setDeletingTarget(null)} />
-              <div role="dialog" aria-modal="true" aria-labelledby="delete-instance-title" className="relative glass glass-thick glass-dense r-panel glass-pop w-full max-w-sm p-6 space-y-4">
-                <h3 id="delete-instance-title" className="text-lg font-semibold text-theme">删除实例「{deletingTarget.name}」</h3>
+              <div role="dialog" aria-modal="true" aria-labelledby="delete-instance-title" className="relative glass glass-thick glass-dense r-panel glass-pop w-full max-w-sm max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+                <h3 id="delete-instance-title" className="text-base sm:text-lg font-semibold text-theme break-words [overflow-wrap:anywhere]">删除实例「{deletingTarget.name}」</h3>
                 {deletingActive && (
                   <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs leading-relaxed">
                     <AlertCircle size={15} className="flex-shrink-0 mt-0.5" />
-                    <span>该实例当前正在运行，确认删除会先停止实例，再永久删除其数据目录。</span>
+                    <span className="min-w-0 flex-1">该实例当前正在运行，确认删除会先停止实例，再永久删除其数据目录。</span>
                   </div>
                 )}
-                <p className="text-sm text-theme-secondary">
-                  这会永久删除 <code className="px-1 py-0.5 rounded bg-theme-item text-xs">data/instances/{deletingTarget.name}</code> 下的所有配置和数据，且无法恢复。
+                <p className="text-sm text-theme-secondary break-words">
+                  这会永久删除 <code className="px-1 py-0.5 rounded bg-theme-item text-xs break-all">data/instances/{deletingTarget.name}</code> 下的所有配置和数据，且无法恢复。
                 </p>
                 <div className="flex justify-end gap-2.5 pt-2">
-                  <button type="button" autoFocus disabled={deleting} onClick={() => setDeletingTarget(null)} className="btn-glass px-4 py-2 text-sm">
+                  <button type="button" autoFocus disabled={deleting} onClick={() => setDeletingTarget(null)} className="btn-glass px-4 py-2 text-sm whitespace-nowrap shrink-0">
                     取消
                   </button>
                   <button
                     type="button"
                     disabled={deleting}
                     onClick={() => void handleDelete()}
-                    className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-colors font-medium text-sm inline-flex items-center gap-1.5 disabled:opacity-60"
+                    className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-colors font-medium text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-60"
                   >
                     {deleting && <Loader2 size={15} className="animate-spin" />}
                     {deletingActive ? '停止并删除' : '确认删除'}

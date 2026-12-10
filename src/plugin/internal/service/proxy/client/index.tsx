@@ -34,19 +34,19 @@ const ProxyTest: React.FC<{ address: string }> = ({ address }) => {
       <div className="text-sm font-medium text-theme">测试</div>
       <div className="text-xs text-theme-muted">用上面填的代理地址访问下面的地址，不用先保存</div>
       <div className="flex gap-2">
-        <input value={target} onChange={event => setTarget(event.target.value)} className="input-field flex-1 font-mono text-sm" />
-        <button type="button" onClick={run} disabled={busy} className="btn-glass flex items-center gap-1.5 text-sm flex-shrink-0">
+        <input value={target} onChange={event => setTarget(event.target.value)} className="input-field flex-1 min-w-0 font-mono text-sm" />
+        <button type="button" onClick={run} disabled={busy} className="btn-glass inline-flex items-center gap-1.5 text-sm whitespace-nowrap flex-shrink-0">
           {busy && <Loader2 size={16} className="animate-spin" />}
           测试
         </button>
       </div>
       {result?.ok && (
-        <div className="text-sm text-green-600 dark:text-green-400">
+        <div className="text-sm text-green-600 dark:text-green-400 break-words [overflow-wrap:anywhere]">
           通了：HTTP {result.status}，{result.latency} 毫秒{result.proxy ? `，经 ${result.proxy}` : '（没填代理地址，这是直连的结果）'}
         </div>
       )}
       {result && !result.ok && (
-        <div className="text-sm text-red-500">
+        <div className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">
           不通{result.proxy ? `（经 ${result.proxy}）` : result.proxy === '' ? '（没填代理地址，这是直连的结果）' : ''}：{result.error}
         </div>
       )}

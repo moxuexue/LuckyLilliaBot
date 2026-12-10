@@ -38,27 +38,31 @@ const WebuiPage: React.FC<{ managerOverview?: boolean }> = ({ managerOverview = 
 
   return (
     <div className="space-y-6">
-      <div className="card p-6 flex flex-wrap items-center gap-4">
-        <div className="flex items-center gap-4 flex-1 min-w-[200px]">
-          <div className="w-12 h-12 rounded-xl gradient-primary-br flex items-center justify-center flex-shrink-0">
-            <Settings size={24} className="text-white" />
+      <div className="card p-4 sm:p-6 space-y-2.5 sm:space-y-0 sm:flex sm:items-center sm:gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0 sm:flex-1">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl gradient-primary-br flex items-center justify-center flex-shrink-0">
+            <Settings size={22} className="text-white" />
           </div>
-          <div className="min-w-0">
-            <h2 className="text-lg font-semibold text-theme">页面设置</h2>
-            <p className="text-sm text-theme-secondary">网页界面的外观、侧边栏和访问设置</p>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-base sm:text-lg font-semibold text-theme">页面设置</h2>
+            <p className="hidden sm:block text-sm text-theme-secondary">网页界面的外观、侧边栏和访问设置</p>
           </div>
+          <button type="button" onClick={() => setConfirmLogout(true)} className="btn-glass sm:hidden inline-flex items-center gap-1.5 text-xs whitespace-nowrap shrink-0">
+            <LogOut size={15} />退出 WebUI
+          </button>
         </div>
-        <button type="button" onClick={() => setConfirmLogout(true)} className="btn-glass ml-auto flex items-center gap-2 text-sm">
+        <p className="sm:hidden text-sm text-theme-secondary">网页界面的外观、侧边栏和访问设置</p>
+        <button type="button" onClick={() => setConfirmLogout(true)} className="btn-glass hidden sm:inline-flex ml-auto items-center gap-2 text-sm whitespace-nowrap shrink-0">
           <LogOut size={18} />退出 WebUI
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="flex flex-col gap-6">
-          <section className="card p-6" aria-labelledby="webui-theme-heading">
+          <section className="card p-4 sm:p-6" aria-labelledby="webui-theme-heading">
             <h3 id="webui-theme-heading" className="text-base font-semibold text-theme mb-4">主题与外观</h3>
             <ThemeSettings />
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {themeOptions.map(({ value, label, icon: Icon }) => {
                 const selected = mode === value
                 return (
@@ -68,18 +72,18 @@ const WebuiPage: React.FC<{ managerOverview?: boolean }> = ({ managerOverview = 
                     aria-pressed={selected}
                     onClick={() => setMode(value)}
                     style={selected ? { borderColor: 'var(--accent)', background: 'var(--accent-soft)' } : undefined}
-                    className={`flex flex-col items-center gap-2 px-2 py-4 rounded-xl border-2 transition-colors ${selected
+                    className={`flex flex-col items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2 py-3.5 sm:py-4 rounded-xl border-2 transition-colors min-w-0 ${selected
                       ? 'border-pink-500'
                       : 'border-theme-divider hover:border-theme-muted hover:bg-theme-item'}`}
                   >
-                    <Icon size={24} className={selected ? 'text-pink-500' : 'text-theme-muted'} />
-                    <span className={`text-sm font-medium whitespace-nowrap ${selected ? 'text-pink-500' : 'text-theme'}`}>{label}</span>
+                    <Icon size={22} className={selected ? 'text-pink-500' : 'text-theme-muted'} />
+                    <span className={`text-xs sm:text-sm font-medium whitespace-nowrap ${selected ? 'text-pink-500' : 'text-theme'}`}>{label}</span>
                   </button>
                 )
               })}
             </div>
             <label className="flex items-center justify-between gap-4 mt-5 cursor-pointer">
-              <span>
+              <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium text-theme">低占用模式</span>
                 <span id="low-resource-hint" className="block text-xs text-theme-muted mt-1">使用静态背景，关闭玻璃特效和界面动画。仅保存在当前浏览器。</span>
               </span>
@@ -90,14 +94,14 @@ const WebuiPage: React.FC<{ managerOverview?: boolean }> = ({ managerOverview = 
           </section>
 
           {!managerOverview && (
-            <section className="card p-6 flex-1" aria-labelledby="webui-sidebar-heading">
+            <section className="card p-4 sm:p-6 flex-1" aria-labelledby="webui-sidebar-heading">
               <h3 id="webui-sidebar-heading" className="text-base font-semibold text-theme mb-4">侧边栏</h3>
               <SidebarSettings />
             </section>
           )}
         </div>
 
-        <section className="card p-6" aria-labelledby="webui-access-heading">
+        <section className="card p-4 sm:p-6" aria-labelledby="webui-access-heading">
           <h3 id="webui-access-heading" className="flex items-center gap-2 text-base font-semibold text-theme mb-4">
             <Globe size={18} className="text-theme-muted" />访问设置
           </h3>
@@ -107,7 +111,7 @@ const WebuiPage: React.FC<{ managerOverview?: boolean }> = ({ managerOverview = 
 
       {!managerOverview && (
         <SlotOutlet name="settings.sections" wrap={(element, contribution) => (
-          <section className="card p-6">
+          <section className="card p-4 sm:p-6">
             {typeof contribution.options.title === 'string' && <h3 className="text-base font-semibold text-theme mb-4">{contribution.options.title}</h3>}
             {element}
           </section>
@@ -116,14 +120,14 @@ const WebuiPage: React.FC<{ managerOverview?: boolean }> = ({ managerOverview = 
 
       {confirmLogout && (
         <Portal>
-          <div className="fixed inset-0 z-[10000] flex items-center justify-center">
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
             <div className="absolute inset-0 scrim" onClick={() => setConfirmLogout(false)} />
-            <div className="relative glass glass-thick r-panel glass-pop w-full max-w-sm mx-4 p-6" role="dialog" aria-modal="true" aria-labelledby="webui-logout-heading">
+            <div className="relative glass glass-thick r-panel glass-pop w-full max-w-sm p-5 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="webui-logout-heading">
               <h3 id="webui-logout-heading" className="text-lg font-semibold text-theme mb-2">确认退出</h3>
               <p className="text-sm text-theme-secondary mb-6">确定要退出 WebUI 吗？这不会退出 QQ，仅清除 WebUI 登录状态。</p>
-              <div className="flex justify-end gap-3">
-                <button type="button" autoFocus onClick={() => setConfirmLogout(false)} className="btn-glass px-4 py-2">取消</button>
-                <button type="button" onClick={logout} className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-colors font-medium">确认退出</button>
+              <div className="flex justify-end gap-2.5 sm:gap-3">
+                <button type="button" autoFocus onClick={() => setConfirmLogout(false)} className="btn-glass px-4 py-2 whitespace-nowrap shrink-0">取消</button>
+                <button type="button" onClick={logout} className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-colors font-medium whitespace-nowrap shrink-0">确认退出</button>
               </div>
             </div>
           </div>

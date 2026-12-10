@@ -60,7 +60,7 @@ export function StringInput({ node, value, onChange, invalid, path = [] }: Input
           )}
         </div>
         {stored && clear && (
-          <button type="button" onClick={() => { clear(path.join('.')); setCleared(true); onChange('') }} className="btn-glass text-sm flex-shrink-0">
+          <button type="button" onClick={() => { clear(path.join('.')); setCleared(true); onChange('') }} className="btn-glass text-sm whitespace-nowrap flex-shrink-0">
             清空
           </button>
         )}
@@ -111,9 +111,9 @@ export function DurationInput({ value, onChange, invalid }: InputProps<number>) 
         step="any"
         value={value === undefined ? '' : value / unit.factor}
         onChange={e => onChange(e.target.value === '' ? undefined : Math.round(Number(e.target.value) * unit.factor))}
-        className={`input-field flex-1 ${invalid ? invalidRing : ''}`}
+        className={`input-field flex-1 min-w-0 ${invalid ? invalidRing : ''}`}
       />
-      <Select value={unit} options={UNITS.map(item => ({ value: item, label: item.label }))} onChange={setUnit} className="w-28" />
+      <Select value={unit} options={UNITS.map(item => ({ value: item, label: item.label }))} onChange={setUnit} className="w-24 sm:w-28 shrink-0" />
     </div>
   )
 }
@@ -178,7 +178,7 @@ export function JsonInput({ value, onChange, invalid }: { value: unknown; onChan
         spellCheck={false}
         className={`input-field font-mono text-sm resize-y ${invalid || parseError ? invalidRing : ''}`}
       />
-      {parseError && <p className="text-xs text-red-500 mt-1">JSON 格式错误：{parseError}</p>}
+      {parseError && <p className="text-xs text-red-500 mt-1 break-words [overflow-wrap:anywhere]">JSON 格式错误：{parseError}</p>}
     </div>
   )
 }

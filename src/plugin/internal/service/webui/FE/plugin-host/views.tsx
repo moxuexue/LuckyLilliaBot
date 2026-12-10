@@ -170,10 +170,12 @@ const go = (tab: string) => () => {
 
 /** A notice at the top of a plugin page: the WebUI's own (PluginPage) and the plugin's (SDK StatusNotice) */
 export const PageNotice: React.FC<{ children: React.ReactNode; action?: { label: string; onClick(): void } }> = ({ children, action }) => (
-  <div className="card p-4 mb-6 flex items-center gap-3 border border-amber-300/60 dark:border-amber-500/40">
-    <AlertTriangle size={20} className="text-amber-500 flex-shrink-0" />
-    <p className="flex-1 text-sm text-theme-secondary">{children}</p>
-    {action && <button type="button" onClick={action.onClick} className="btn-glass text-sm flex-shrink-0">{action.label}</button>}
+  <div className="card p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border border-amber-300/60 dark:border-amber-500/40">
+    <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+      <AlertTriangle size={20} className="text-amber-500 flex-shrink-0 mt-0.5 sm:mt-0" />
+      <p className="flex-1 min-w-0 text-sm text-theme-secondary break-words [overflow-wrap:anywhere]">{children}</p>
+    </div>
+    {action && <button type="button" onClick={action.onClick} className="btn-glass text-sm self-end sm:self-auto whitespace-nowrap flex-shrink-0">{action.label}</button>}
   </div>
 )
 
@@ -182,19 +184,19 @@ const PluginNotRunning: React.FC<{ plugin: PluginStatus; plugins: PluginStatus[]
   if (!blocker) {
     const reason = pendingReason(plugin, plugins)
     return (
-      <div className="card p-10 text-center">
+      <div className="card p-6 sm:p-10 text-center">
         <Loader2 size={36} className="mx-auto animate-spin text-pink-500 mb-4" />
-        <p className="text-theme font-medium">「{pluginTitle(plugin)}」正在启动</p>
-        {reason && <p className="text-sm text-theme-secondary mt-2">{reason}</p>}
+        <p className="text-theme font-medium break-words">「{pluginTitle(plugin)}」正在启动</p>
+        {reason && <p className="text-sm text-theme-secondary mt-2 break-words [overflow-wrap:anywhere]">{reason}</p>}
       </div>
     )
   }
   return (
-    <div className="card p-10 text-center">
+    <div className="card p-6 sm:p-10 text-center">
       <PowerOff size={40} className="mx-auto text-theme-hint mb-4" />
-      <p className="text-theme font-medium">{blocker.headline}</p>
-      <p className="text-sm text-theme-secondary mt-2">{blocker.detail}</p>
-      {blocker.action && <button type="button" onClick={go(blocker.action.tab)} className="btn-glass mt-6">{blocker.action.label}</button>}
+      <p className="text-theme font-medium break-words">{blocker.headline}</p>
+      <p className="text-sm text-theme-secondary mt-2 break-words [overflow-wrap:anywhere]">{blocker.detail}</p>
+      {blocker.action && <button type="button" onClick={go(blocker.action.tab)} className="btn-glass mt-6 whitespace-nowrap">{blocker.action.label}</button>}
     </div>
   )
 }
@@ -263,11 +265,11 @@ export const PluginPageUnavailable: React.FC<{ tab: string }> = ({ tab }) => {
     detail = '启用后才能用这个页面'
   }
   return (
-    <div className="card p-10 text-center">
+    <div className="card p-6 sm:p-10 text-center">
       <PowerOff size={40} className="mx-auto text-theme-hint mb-4" />
-      <p className="text-theme font-medium">{title}</p>
-      <p className="text-sm text-theme-secondary mt-2">{detail}</p>
-      <button type="button" onClick={() => { window.location.hash = 'plugins' }} className="btn-glass mt-6">前往插件页</button>
+      <p className="text-theme font-medium break-words">{title}</p>
+      <p className="text-sm text-theme-secondary mt-2 break-words [overflow-wrap:anywhere]">{detail}</p>
+      <button type="button" onClick={() => { window.location.hash = 'plugins' }} className="btn-glass mt-6 whitespace-nowrap">前往插件页</button>
     </div>
   )
 }

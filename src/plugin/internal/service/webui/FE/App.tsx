@@ -245,8 +245,8 @@ function App() {
         <div className="relative flex items-center justify-center min-h-screen p-4 z-10">
           <div className="card p-6 max-w-sm w-full text-center space-y-4">
             <h2 className="text-lg font-semibold text-theme">无法连接到服务</h2>
-            <p className="text-sm text-theme-secondary">{managerError || '登录验证失败或服务未就绪'}</p>
-            <button type="button" onClick={() => window.location.reload()} className="btn-primary px-5 py-2 text-sm">
+            <p className="text-sm text-theme-secondary break-words [overflow-wrap:anywhere]">{managerError || '登录验证失败或服务未就绪'}</p>
+            <button type="button" onClick={() => window.location.reload()} className="btn-primary px-5 py-2 text-sm whitespace-nowrap">
               重新加载
             </button>
           </div>
@@ -291,7 +291,7 @@ function App() {
           <div className="sticky top-0 z-30">
             <CoreUpdateBar />
           </div>
-          <div className="p-4 md:p-8">
+          <div className="p-3 sm:p-4 md:p-8">
             {currentPluginPage ? <PluginPage page={currentPluginPage} fullscreen /> : <PluginPageUnavailable tab={tab} />}
           </div>
         </div>
@@ -328,25 +328,26 @@ function App() {
       <main className={`flex-1 min-w-0 overflow-x-clip z-10 transition-all duration-300 ${sidebarCollapsed ? '' : 'md:ml-[17.5rem]'}`}>
         <div className="sticky top-0 z-30">
           {/* 移动端顶部导航栏 */}
-          <div className="md:hidden glass glass-regular rounded-none px-4 py-3 flex items-center gap-3">
+          <div className="md:hidden glass-bar hairline-b [--glass-alpha-bar:var(--glass-alpha-thick)] px-3 py-2 flex items-center gap-2">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-2 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors"
+              aria-label="打开菜单"
+              className="p-1.5 shrink-0 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors"
             >
-              <Menu size={24} />
+              <Menu size={20} />
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0 shrink-0">
               <img
                 src="logo-64.webp"
                 srcSet="logo-64.webp 64w, logo-128.webp 128w, logo-192.webp 192w"
-                sizes="32px"
+                sizes="28px"
                 alt="Logo"
-                className="w-8 h-8 rounded-lg"
+                className="w-7 h-7 rounded-lg shrink-0"
               />
-              <span className="font-semibold text-theme">LLBot</span>
+              <span className="text-sm sm:text-base font-semibold text-theme truncate">LLBot</span>
             </div>
             {!wide && instanceRunning && listed && currentPluginPage && (
-              <div className="ml-auto flex items-center gap-2">
+              <div className="ml-auto flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
                 <SlotOutlet
                   name="page.header.actions"
                   props={{ page: { key: currentPluginPage.key, owner: currentPluginPage.owner, title: currentPluginPage.title, fullscreen: false } }}
@@ -358,7 +359,7 @@ function App() {
           <CoreUpdateBar />
         </div>
 
-        <div className="p-4 md:p-8 max-w-6xl mx-auto">
+        <div className="p-3 sm:p-4 md:p-8 max-w-6xl mx-auto">
           {offlineShell ? (
             <>
               <StatusNotices activeTab={currentOfflineTab} onOpen={setActiveTab} />

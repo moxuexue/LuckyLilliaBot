@@ -295,11 +295,15 @@ export function createManagerApi(options: ManagerApiOptions) {
       const isDocker = isDockerEnvironment()
       const addresses: string[] = []
       if (!isDocker) {
-        const interfaces = networkInterfaces()
-        for (const name of Object.keys(interfaces)) {
-          for (const iface of interfaces[name] ?? []) {
-            if (iface.family === 'IPv4' && !iface.internal) addresses.push(iface.address)
+        try {
+          const interfaces = networkInterfaces()
+          for (const name of Object.keys(interfaces)) {
+            for (const iface of interfaces[name] ?? []) {
+              if (iface.family === 'IPv4' && !iface.internal) addresses.push(iface.address)
+            }
           }
+        } catch {
+          // Restricted sandboxes (e.g. Android SELinux) may refuse interface enumeration
         }
       }
       json(response, 200, { success: true, data: addresses, isDocker })

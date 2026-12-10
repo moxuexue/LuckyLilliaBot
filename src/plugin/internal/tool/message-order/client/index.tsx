@@ -128,11 +128,11 @@ const MessageOrder: React.FC = () => {
 
       <div className="flex flex-wrap justify-end gap-2 sm:gap-3">
         {ranked && (
-          <button type="button" disabled={saving} onClick={() => save([], '已恢复为按启动先后')} className="btn-glass flex items-center gap-2">
+          <button type="button" disabled={saving} onClick={() => save([], '已恢复为按启动先后')} className="btn-glass inline-flex items-center gap-2 whitespace-nowrap shrink-0">
             <RotateCcw size={18} />恢复默认
           </button>
         )}
-        <button type="button" disabled={!loaded || !dirty || saving} onClick={() => save(order, '顺序已保存，立刻生效')} className="btn-primary flex items-center gap-2">
+        <button type="button" disabled={!loaded || !dirty || saving} onClick={() => save(order, '顺序已保存，立刻生效')} className="btn-primary inline-flex items-center gap-2 whitespace-nowrap shrink-0">
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
           保存顺序
         </button>

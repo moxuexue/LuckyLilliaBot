@@ -55,10 +55,11 @@ export function Select<T>({ value, options, onChange, placeholder = '请选择',
     const above = rect.top - GAP * 2
     const fitsBelow = below >= Math.min(MAX_HEIGHT, options.length * ROW + 8) || below >= above
     setDown(fitsBelow)
+    const left = Math.max(GAP, rect.left)
     setPlace({
-      left: rect.left,
-      minWidth: rect.width,
-      maxWidth: window.innerWidth - rect.left - GAP,
+      left,
+      minWidth: Math.min(rect.width, window.innerWidth - left - GAP),
+      maxWidth: Math.max(0, window.innerWidth - left - GAP),
       maxHeight: Math.min(MAX_HEIGHT, fitsBelow ? below : above),
       fontSize: getComputedStyle(button).fontSize,
       ...(fitsBelow ? { top: rect.bottom + GAP } : { bottom: window.innerHeight - rect.top + GAP }),
@@ -73,15 +74,15 @@ export function Select<T>({ value, options, onChange, placeholder = '请选择',
     if (!open) return
     const inside = (target: EventTarget | null) =>
       !!buttonRef.current?.contains(target as Node) || !!listRef.current?.contains(target as Node)
-    const onMouseDown = (e: MouseEvent) => !inside(e.target) && setOpen(false)
+    const onPointerDown = (e: PointerEvent) => !inside(e.target) && setOpen(false)
     // Follows the button rather than closing: a scroll still settling (a touchpad's glide, a dialog bringing the
     // button into view) would otherwise shut the list right as it opens
     const onScroll = (e: Event) => !listRef.current?.contains(e.target as Node) && measure()
-    document.addEventListener('mousedown', onMouseDown)
+    document.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', measure)
     return () => {
-      document.removeEventListener('mousedown', onMouseDown)
+      document.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('scroll', onScroll, true)
       window.removeEventListener('resize', measure)
     }
@@ -151,7 +152,7 @@ export function Select<T>({ value, options, onChange, placeholder = '请选择',
         onKeyDown={onKeyDown}
         // A space's click comes on keyup, after onKeyDown has already acted on it
         onKeyUp={e => e.key === ' ' && e.preventDefault()}
-        className={`input-field flex items-center gap-2 text-left ${className}`}
+        className={`input-field flex items-center gap-2 text-left max-w-full min-w-0 ${className}`}
       >
         {/* Every label stacked in one cell, so the button is as wide as the longest, like a <select> */}
         <span className={`grid flex-1 min-w-0 ${selected < 0 ? 'text-theme-hint' : ''}`}>

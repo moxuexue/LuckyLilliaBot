@@ -60,7 +60,7 @@ const withoutPageKeys = (prefs: UiPrefs): UiPrefs => ({
   order: Object.fromEntries(Object.entries(prefs.order).filter(([key]) => !isPageKey(key))),
 })
 
-const arrow = 'p-1.5 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none'
+const arrow = 'p-1 sm:p-1.5 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none'
 
 /**
  * Which pages the sidebar lists and in what order: the pages of enabled plugins and the core ones, hidden ones
@@ -256,9 +256,9 @@ const SidebarDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
   return (
     <Portal>
       {/* A click outside does not close it, or a stray one would drop the order being made */}
-      <div className="fixed inset-0 scrim flex items-center justify-center p-4" style={{ zIndex: 10000 }}>
+      <div className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4" style={{ zIndex: 10000 }}>
         <div className="glass glass-thick r-window glass-pop w-full max-w-md max-h-[85vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="sidebar-dialog-title">
-          <div className="flex items-center gap-3 p-6 hairline-b">
+          <div className="flex items-center gap-3 p-4 sm:p-6 hairline-b">
             <div className="w-10 h-10 rounded-xl gradient-primary-br text-white flex items-center justify-center flex-shrink-0">
               <PanelLeft size={20} />
             </div>
@@ -266,13 +266,13 @@ const SidebarDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
               <h3 id="sidebar-dialog-title" className="text-lg font-semibold text-theme">侧边栏</h3>
               <p className="text-xs text-theme-hint">拖动或用箭头调整页面的顺序，把不常用的藏起来</p>
             </div>
-            <button type="button" title="关闭" onClick={onClose} className="p-2 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors">
+            <button type="button" title="关闭" aria-label="关闭" onClick={onClose} className="p-2 shrink-0 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors">
               <X size={20} />
             </button>
           </div>
 
-          <div ref={scrollRef} className="overflow-y-auto overscroll-contain flex-1 p-4 sm:p-6">
-            <div ref={listRef} className="fill-quiet r-card p-1.5">
+          <div ref={scrollRef} className="overflow-y-auto overscroll-contain flex-1 p-3 sm:p-6">
+            <div ref={listRef} className="fill-quiet r-card p-1 sm:p-1.5">
               {rows.map((page, index) => {
                 const key = pageContributionKey(page)
                 const hidden = !page.locked && shown.hidden.has(key)
@@ -289,7 +289,7 @@ const SidebarDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
                     onPointerUp={e => endDrag(e.pointerId, true)}
                     onPointerCancel={e => endDrag(e.pointerId, false)}
                     onLostPointerCapture={e => endDrag(e.pointerId, false)}
-                    className={`relative flex items-center gap-2 sm:gap-3 px-2.5 py-2 r-control select-none ${lifted ? 'z-10 shadow-lg cursor-grabbing' : 'cursor-grab'}`}
+                    className={`relative flex items-center gap-1.5 sm:gap-3 px-2 sm:px-2.5 py-2 r-control select-none ${lifted ? 'z-10 shadow-lg cursor-grabbing' : 'cursor-grab'}`}
                     style={{
                       transform: shift ? `translateY(${shift}px)` : undefined,
                       // The rows making room glide; the dragged one sticks to the pointer, and on release all snap
@@ -299,13 +299,13 @@ const SidebarDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
                     }}
                   >
                     {/* The arrows do the same from the keyboard */}
-                    <span data-grip aria-hidden="true" className="-ml-1 flex-shrink-0 text-theme-hint" style={{ touchAction: 'none' }}>
+                    <span data-grip aria-hidden="true" className="-ml-0.5 sm:-ml-1 flex-shrink-0 text-theme-hint" style={{ touchAction: 'none' }}>
                       <GripVertical size={16} />
                     </span>
-                    <Icon size={18} className={`flex-shrink-0 text-theme-secondary ${hidden ? 'opacity-50' : ''}`} />
-                    <span className={`flex-1 min-w-0 truncate text-sm font-medium text-theme ${hidden ? 'opacity-50' : ''}`}>
+                    <Icon size={17} className={`flex-shrink-0 text-theme-secondary ${hidden ? 'opacity-50' : ''}`} />
+                    <span className={`flex-1 min-w-0 truncate text-[13px] sm:text-sm font-medium text-theme ${hidden ? 'opacity-50' : ''}`}>
                       {page.title}
-                      {owner && owner !== page.title && <span className="text-xs font-normal text-theme-hint ml-2">{owner}</span>}
+                      {owner && owner !== page.title && <span className="hidden sm:inline text-xs font-normal text-theme-hint ml-2">{owner}</span>}
                     </span>
                     <div className="flex items-center flex-shrink-0">
                       <button type="button" data-move={`${key}:-1`} title="上移" aria-label={`把「${page.title}」上移`} disabled={saving || index === 0} onClick={() => move(index, -1)} className={arrow}>
@@ -316,11 +316,12 @@ const SidebarDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
                       </button>
                     </div>
                     {/* One width for the switch and the capsule, so the arrows line up row to row */}
-                    <div className="w-20 flex justify-end flex-shrink-0">
+                    <div className="w-[3.25rem] sm:w-20 flex justify-end flex-shrink-0">
                       {page.locked ? (
-                        <span className="flex items-center gap-1 px-2.5 py-1 fill-quiet r-capsule text-xs text-theme-muted whitespace-nowrap" title="插件页是管理插件的入口，不能隐藏">
-                          <Lock size={12} />
-                          始终显示
+                        <span className="flex items-center gap-1 px-1.5 sm:px-2.5 py-1 fill-quiet r-capsule text-[11px] sm:text-xs text-theme-muted whitespace-nowrap" title="插件页是管理插件的入口，不能隐藏">
+                          <Lock size={11} className="shrink-0 sm:w-3 sm:h-3" />
+                          <span className="sm:hidden">锁定</span>
+                          <span className="hidden sm:inline">始终显示</span>
                         </span>
                       ) : (
                         <input
@@ -349,14 +350,14 @@ const SidebarDialog: React.FC<{ onClose(): void }> = ({ onClose }) => {
               onClick={reset}
               disabled={saving || atDefault}
               title="全部显示，按插件自己的顺序排"
-              className="flex items-center gap-2 px-4 py-2.5 text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none"
+              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors whitespace-nowrap shrink-0 disabled:opacity-40 disabled:pointer-events-none"
             >
-              <RotateCcw size={18} />
+              <RotateCcw size={16} />
               恢复默认
             </button>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={onClose} className="px-5 py-2.5 text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors">取消</button>
-              <button type="button" onClick={save} disabled={saving || !changed} className="btn-primary flex items-center gap-2 disabled:opacity-50">
+            <div className="flex items-center gap-2 ml-auto shrink-0">
+              <button type="button" onClick={onClose} className="px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors whitespace-nowrap shrink-0">取消</button>
+              <button type="button" onClick={save} disabled={saving || !changed} className="btn-primary inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 disabled:opacity-50">
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 保存
               </button>

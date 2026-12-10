@@ -102,9 +102,9 @@ const LocalInstallPanel: React.FC<Props> = ({ busy, disabled, progress, error, o
       </button>
 
       {error && (
-        <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-red-500">
-          <span className="flex-1 min-w-0 break-words">加载已安装插件失败：{error}</span>
-          <button type="button" onClick={onRetry} disabled={working} className="btn-glass text-theme">重试</button>
+        <div role="alert" className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-red-500">
+          <span className="flex-1 min-w-0 break-words [overflow-wrap:anywhere]">加载已安装插件失败：{error}</span>
+          <button type="button" onClick={onRetry} disabled={working} className="btn-glass text-theme self-end sm:self-auto whitespace-nowrap shrink-0">重试</button>
         </div>
       )}
 
@@ -125,12 +125,12 @@ const LocalInstallPanel: React.FC<Props> = ({ busy, disabled, progress, error, o
               <p>同名插件会被覆盖；已启用的插件会尝试重新加载新代码。</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label htmlFor={confirmation} className="flex items-center gap-2 text-sm text-theme-secondary">
-              <input id={confirmation} type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} disabled={blocked} className="accent-pink-500" />
-              我信任此插件并了解以上操作
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <label htmlFor={confirmation} className="flex items-center gap-2 text-sm text-theme-secondary min-w-0">
+              <input id={confirmation} type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} disabled={blocked} className="accent-pink-500 shrink-0" />
+              <span className="min-w-0">我信任此插件并了解以上操作</span>
             </label>
-            <button type="button" onClick={() => { void install() }} disabled={blocked || !confirmed} className="btn-primary ml-auto inline-flex items-center gap-1.5 text-sm">
+            <button type="button" onClick={() => { void install() }} disabled={blocked || !confirmed} className="btn-primary self-end sm:self-auto sm:ml-auto inline-flex items-center gap-1.5 text-sm whitespace-nowrap shrink-0">
               {working ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
               {working ? (progress?.percent !== undefined ? `正在安装 ${progress.percent}%` : '正在安装…') : '安装插件'}
             </button>

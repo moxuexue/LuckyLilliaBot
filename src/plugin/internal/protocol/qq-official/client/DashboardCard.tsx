@@ -49,15 +49,15 @@ const Avatar: React.FC<{ src?: string }> = ({ src }) => {
 const Stat: React.FC<{ sent?: boolean; value: number }> = ({ sent, value }) => {
   const Icon = sent ? Send : MessageSquare
   return (
-    <div className="flex items-center gap-3 p-3 rounded-xl bg-theme-item min-w-0">
-      <div className={'w-10 h-10 rounded-xl flex items-center justify-center shadow-md shrink-0 ' + (sent
+    <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl bg-theme-item min-w-0">
+      <div className={'w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shadow-md shrink-0 ' + (sent
         ? 'bg-gradient-to-br from-orange-500 to-amber-500'
         : 'bg-gradient-to-br from-green-500 to-emerald-500')}>
-        <Icon size={20} className={GLYPH} />
+        <Icon size={18} className={GLYPH} />
       </div>
       <div className="min-w-0">
-        <p className="text-xs text-theme-muted">{sent ? '发送消息' : '收到消息'}</p>
-        <p className="text-lg font-bold text-theme truncate">{value.toLocaleString()}</p>
+        <p className="text-xs text-theme-muted whitespace-nowrap">{sent ? '发送消息' : '收到消息'}</p>
+        <p className="text-base sm:text-lg font-bold text-theme truncate">{value.toLocaleString()}</p>
       </div>
     </div>
   )
@@ -79,7 +79,7 @@ export const QQOfficialCard: React.FC = () => {
           <span aria-hidden="true" className={'h-2 w-2 rounded-full ' + (connected ? 'bg-emerald-500' : 'bg-neutral-400')} />
           {status}
         </span>
-        <a href={ctx.pageHref('qqofficial')} className="ml-auto inline-flex items-center gap-1 text-xs text-pink-500 hover:underline shrink-0">
+        <a href={ctx.pageHref('qqofficial')} className="ml-auto inline-flex items-center gap-1 text-xs text-pink-500 hover:underline whitespace-nowrap shrink-0">
           前往设置<ArrowUpRight size={14} />
         </a>
       </div>
@@ -93,15 +93,15 @@ export const QQOfficialCard: React.FC = () => {
             <Avatar key={stats.avatar ?? stats.appId} src={stats.avatar} />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-theme truncate">{stats.name || (stats.configured ? 'QQ 机器人' : '等待配置')}</p>
-              <p className="text-xs text-theme-muted break-all">{stats.appId ? `AppID：${stats.appId}` : '还没有填写 AppID 和 AppSecret'}</p>
+              <p className="text-xs text-theme-muted break-all">{stats.appId ? `AppID：${stats.appId}` : (entry?.notice || '还没有填写 AppID 和 AppSecret')}</p>
             </div>
-            {stats.configured && <span className="shrink-0 text-xs text-theme-muted bg-theme-item px-2 py-0.5 rounded-full">
+            {stats.configured && <span className="shrink-0 whitespace-nowrap text-xs text-theme-muted bg-theme-item px-2 py-0.5 rounded-full">
               {stats.sandbox ? '沙箱环境' : '正式环境'}
             </span>}
           </div>
           {stats.configured ? (
             <>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <Stat value={stats.messageReceived} />
                 <Stat sent value={stats.messageSent} />
               </div>
@@ -111,7 +111,7 @@ export const QQOfficialCard: React.FC = () => {
               </div>
             </>
           ) : (
-            <p className="text-sm text-theme-muted">{entry?.notice || '前往设置，通过手机 QQ 扫码或填写 AppID 和 AppSecret 连接机器人。'}</p>
+            <p className="text-sm text-theme-muted">{stats.appId && entry?.notice ? entry.notice : '前往设置，通过手机 QQ 扫码或填写 AppID 和 AppSecret 连接机器人。'}</p>
           )}
           {failed && <p role="alert" className="mt-3 text-xs text-amber-600 dark:text-amber-400">更新失败，当前显示上次获取的信息，正在重试。</p>}
         </>

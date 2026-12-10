@@ -15,17 +15,17 @@ const CoreUpdateBar: React.FC = () => {
   if (!message) return null
 
   return (
-    <div role="status" aria-live="polite" className="px-4 md:px-8 pt-3 max-w-6xl mx-auto">
-      <div className="glass glass-dense rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-theme shadow-md border border-pink-500/25">
+    <div role="status" aria-live="polite" className="px-3 sm:px-4 md:px-8 pt-2.5 sm:pt-3 max-w-6xl mx-auto">
+      <div className="glass glass-dense rounded-2xl px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-sm text-theme shadow-md border border-pink-500/25">
         <div className="flex items-center gap-2.5 min-w-0">
           <Loader2 size={16} className="animate-spin text-pink-500 shrink-0" />
-          <span className="font-medium">{message}</span>
+          <span className="font-medium break-words [overflow-wrap:anywhere]">{message}</span>
         </div>
         {waitedTooLong && (
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="btn-glass px-3 py-1 text-xs inline-flex items-center gap-1.5 shrink-0"
+            className="btn-glass px-3 py-1 text-xs inline-flex items-center gap-1.5 self-end sm:self-auto whitespace-nowrap shrink-0"
           >
             <RefreshCw size={12} />
             手动刷新

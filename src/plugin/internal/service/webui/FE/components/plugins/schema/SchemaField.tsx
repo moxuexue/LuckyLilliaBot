@@ -107,9 +107,9 @@ function Badges({ node }: { node: SchemaNode }) {
 export function FieldRow({ name, node, error, children }: { name?: string; node: SchemaNode; error?: string; children: React.ReactNode }) {
   const description = localize(node.meta.description)
   const title = (
-    <div className="text-sm font-medium text-theme-secondary flex items-center gap-2 flex-wrap">
+    <div className="min-w-0 flex-1 text-sm font-medium text-theme-secondary flex items-center gap-2 flex-wrap">
       {/* The key only on hover: next to the description it reads as jargon */}
-      <span title={description && name ? name : undefined}>{description ?? name}</span>
+      <span className="break-words [overflow-wrap:anywhere]" title={description && name ? name : undefined}>{description ?? name}</span>
       {node.meta.required && <span className="text-red-500">*</span>}
       <Badges node={node} />
     </div>
@@ -117,7 +117,7 @@ export function FieldRow({ name, node, error, children }: { name?: string; node:
   return (
     <div>
       {isInline(node) ? (
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-3 sm:gap-4">
           {title}
           {children}
         </div>
@@ -127,7 +127,7 @@ export function FieldRow({ name, node, error, children }: { name?: string; node:
           {children}
         </>
       )}
-      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+      {error && <p className="text-xs text-red-500 mt-1 break-words [overflow-wrap:anywhere]">{error}</p>}
     </div>
   )
 }
@@ -160,7 +160,7 @@ function ObjectField({ node, value, onChange, path, errors, depth }: FieldProps)
           return (
             <div key={key}>
               <SchemaField node={child} value={current[key]} onChange={update} path={childPath} errors={errors} depth={depth + 1} />
-              {errorAt(errors, childPath) && <p className="text-xs text-red-500 mt-1">{errorAt(errors, childPath)}</p>}
+              {errorAt(errors, childPath) && <p className="text-xs text-red-500 mt-1 break-words [overflow-wrap:anywhere]">{errorAt(errors, childPath)}</p>}
             </div>
           )
         }
@@ -178,12 +178,12 @@ function ObjectField({ node, value, onChange, path, errors, depth }: FieldProps)
   return (
     <div className="rounded-xl border border-theme-divider">
       {(title || node.meta.collapse) && (
-        <button type="button" onClick={() => setOpen(!open)} className="w-full flex items-center gap-2 px-4 py-3 text-sm font-medium text-theme-secondary">
-          {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-          {title ?? '展开'}
+        <button type="button" onClick={() => setOpen(!open)} className="w-full flex items-center gap-2 px-4 py-3 text-left text-sm font-medium text-theme-secondary">
+          {open ? <ChevronDown size={16} className="shrink-0" /> : <ChevronRight size={16} className="shrink-0" />}
+          <span className="min-w-0 break-words">{title ?? '展开'}</span>
         </button>
       )}
-      {open && <div className={`p-4 ${title || node.meta.collapse ? 'pt-1' : ''}`}>{body}</div>}
+      {open && <div className={`p-3.5 sm:p-4 ${title || node.meta.collapse ? 'pt-1' : ''}`}>{body}</div>}
     </div>
   )
 }
@@ -252,7 +252,7 @@ function ArrayField({ node, value, onChange, path, errors, depth }: FieldProps) 
   if (columns) {
     return (
       <div className="space-y-2">
-        <div className="overflow-x-auto">
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-sm table-fixed">
             <thead>
               <tr className="text-left text-theme-muted">
@@ -285,16 +285,53 @@ function ArrayField({ node, value, onChange, path, errors, depth }: FieldProps) 
             </tbody>
           </table>
         </div>
+        {items.length > 0 && (
+          <div className="md:hidden space-y-2.5">
+            {items.map((item, index) => {
+              const row = isPlainObject(item) ? item : {}
+              return (
+                <div key={keys.current[index]} className="rounded-xl border border-theme-divider p-3 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-theme-muted">#{index + 1}</span>
+                    {actions(index)}
+                  </div>
+                  {columns.map(([key, child]) => {
+                    const cellPath = [...path, String(index), key]
+                    return (
+                      <FieldRow key={key} name={key} node={child} error={errorAt(errors, cellPath)}>
+                        <SchemaField
+                          node={child}
+                          value={row[key]}
+                          onChange={next => onChange(items.map((old, i) => (i === index ? { ...row, [key]: next } : old)))}
+                          path={cellPath}
+                          errors={errors}
+                          depth={depth + 2}
+                        />
+                      </FieldRow>
+                    )
+                  })}
+                </div>
+              )
+            })}
+          </div>
+        )}
         {addButton}
       </div>
     )
   }
 
+  const complexItem = inner.type === 'object' || inner.type === 'dict' || inner.type === 'array' || inner.type === 'intersect'
+    || (inner.type === 'union' && (view?.kind === 'tagged' || view?.kind === 'toggle'))
+
   return (
     <div className="space-y-2">
       {items.map((item, index) => (
-        <div key={keys.current[index]} className="flex items-start gap-2">
-          <div className="flex-1 min-w-0">
+        complexItem ? (
+          <div key={keys.current[index]} className="rounded-xl border border-theme-divider p-3 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-theme-muted">#{index + 1}</span>
+              {actions(index)}
+            </div>
             <SchemaField
               node={inner}
               value={item}
@@ -304,8 +341,21 @@ function ArrayField({ node, value, onChange, path, errors, depth }: FieldProps) 
               depth={depth + 1}
             />
           </div>
-          {actions(index)}
-        </div>
+        ) : (
+          <div key={keys.current[index]} className="flex items-start gap-1.5 sm:gap-2">
+            <div className="flex-1 min-w-0">
+              <SchemaField
+                node={inner}
+                value={item}
+                onChange={next => onChange(items.map((old, i) => (i === index ? next : old)))}
+                path={[...path, String(index)]}
+                errors={errors}
+                depth={depth + 1}
+              />
+            </div>
+            {actions(index)}
+          </div>
+        )
       ))}
       {addButton}
     </div>
@@ -314,22 +364,24 @@ function ArrayField({ node, value, onChange, path, errors, depth }: FieldProps) 
 
 function TupleField({ node, value, onChange, path, errors, depth }: FieldProps) {
   const items = Array.isArray(value) ? value : []
+  const count = Math.max(1, node.list?.length ?? 1)
   return (
-    <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${Math.max(1, node.list?.length ?? 1)}, minmax(0, 1fr))` }}>
+    <div className={count > 2 ? 'flex flex-col sm:grid gap-2' : 'grid gap-2'} style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}>
       {(node.list ?? []).map((child, index) => (
-        <SchemaField
-          key={index}
-          node={child}
-          value={items[index]}
-          onChange={next => {
-            const copy = [...items]
-            copy[index] = next
-            onChange(copy)
-          }}
-          path={[...path, String(index)]}
-          errors={errors}
-          depth={depth + 1}
-        />
+        <div key={index} className="min-w-0">
+          <SchemaField
+            node={child}
+            value={items[index]}
+            onChange={next => {
+              const copy = [...items]
+              copy[index] = next
+              onChange(copy)
+            }}
+            path={[...path, String(index)]}
+            errors={errors}
+            depth={depth + 1}
+          />
+        </div>
       ))}
     </div>
   )
@@ -356,22 +408,22 @@ function DictField({ node, value, onChange, path, errors, depth }: FieldProps) {
   return (
     <div className="space-y-2">
       {entries.map(([key, item]) => (
-        <div key={key} className="flex items-start gap-2">
+        <div key={key} className="flex flex-wrap sm:flex-nowrap items-start gap-2">
           {keyOptions ? (
-            <div className="w-40 flex-shrink-0">
+            <div className="flex-1 sm:flex-none sm:w-40 min-w-0">
               <ChoiceInput options={keyOptions} value={key} onChange={next => rename(key, String(next))} />
             </div>
           ) : (
-            <input type="text" defaultValue={key} onBlur={e => rename(key, e.target.value.trim() || key)} className="input-field w-40 flex-shrink-0 font-mono text-sm" />
+            <input type="text" defaultValue={key} onBlur={e => rename(key, e.target.value.trim() || key)} className="input-field flex-1 sm:flex-none sm:w-40 min-w-0 font-mono text-base sm:text-sm" />
           )}
-          <div className="flex-1 min-w-0">
+          <div className="order-3 sm:order-2 basis-full sm:basis-auto sm:flex-1 min-w-0">
             <SchemaField node={inner} value={item} onChange={next => onChange({ ...current, [key]: next })} path={[...path, key]} errors={errors} depth={depth + 1} />
           </div>
           <button
             type="button"
             title="删除"
             onClick={() => onChange(Object.fromEntries(entries.filter(([other]) => other !== key)))}
-            className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors"
+            className="order-2 sm:order-3 p-1.5 flex-shrink-0 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors"
           >
             <Trash2 size={16} />
           </button>
@@ -417,7 +469,7 @@ function UnionField(props: FieldProps) {
                 key={index}
                 type="button"
                 onClick={() => branch !== selected && onChange({ ...(initialValue(branch.node) as object), [view.key]: branch.value })}
-                className={`px-4 py-1.5 r-capsule text-sm font-medium transition-colors ${branch === selected ? 'gradient-primary text-white' : 'bg-theme-item text-theme-secondary hover:bg-theme-item-hover'}`}
+                className={`px-4 py-1.5 r-capsule text-sm font-medium whitespace-nowrap transition-colors ${branch === selected ? 'gradient-primary text-white' : 'bg-theme-item text-theme-secondary hover:bg-theme-item-hover'}`}
               >
                 {branch.label}
               </button>

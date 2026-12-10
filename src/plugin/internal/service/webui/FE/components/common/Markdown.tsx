@@ -179,7 +179,7 @@ const RULES: Rule[] = [
   {
     re: /(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/y,
     render: (match, key) => (
-      <code key={key} className="px-1 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[0.85em] text-theme">
+      <code key={key} className="px-1 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[0.85em] text-theme break-words [overflow-wrap:anywhere]">
         {match[2].replace(/^ ([\s\S]*) $/, '$1')}
       </code>
     ),

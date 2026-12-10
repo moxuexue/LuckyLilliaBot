@@ -68,27 +68,28 @@ const TokenDialog: React.FC<TokenDialogProps> = ({ visible, onConfirm, onClose, 
     <Portal>
       {/* Backdrop - 点击不关闭 */}
       <div 
-        className="fixed inset-0 scrim flex items-center justify-center p-4"
+        className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4"
         style={{ zIndex: 10050 }}
         onClick={(e) => e.target === e.currentTarget && onClose?.()}
       >
         {/* Dialog */}
-        <div className="glass glass-thick r-window glass-pop w-full max-w-md">
+        <div className="glass glass-thick r-window glass-pop w-full max-w-md max-h-[90vh] overflow-y-auto">
           {/* Header */}
-          <div className="flex items-center justify-between p-6 hairline-b">
-            <h3 className="text-xl font-semibold text-theme">{error || 'WebUI 密码'}</h3>
+          <div className="flex items-center justify-between gap-2 p-4 sm:p-6 hairline-b">
+            <h3 className="text-lg sm:text-xl font-semibold text-theme min-w-0 break-words [overflow-wrap:anywhere]">{error || 'WebUI 密码'}</h3>
             {onClose && (
               <button
                 onClick={onClose}
-                className="text-theme-hint hover:text-theme transition-colors"
+                aria-label="关闭"
+                className="p-1 shrink-0 text-theme-hint hover:text-theme transition-colors"
               >
-                <X size={24} />
+                <X size={22} />
               </button>
             )}
           </div>
 
           {/* Body */}
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             <div className="space-y-2">
               <div className="relative">
                 <input
@@ -125,11 +126,11 @@ const TokenDialog: React.FC<TokenDialogProps> = ({ visible, onConfirm, onClose, 
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-end gap-3 p-6 hairline-t">
+          <div className="flex items-center justify-end gap-2.5 sm:gap-3 p-4 sm:p-6 hairline-t">
             {onClose && (
               <button
                 onClick={onClose}
-                className="btn-glass"
+                className="btn-glass whitespace-nowrap shrink-0"
               >
                 取消
               </button>
@@ -137,7 +138,7 @@ const TokenDialog: React.FC<TokenDialogProps> = ({ visible, onConfirm, onClose, 
             <button
               onClick={handleConfirm}
               disabled={!password.trim()}
-              className="px-6 py-2.5 btn-primary font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-5 sm:px-6 py-2.5 btn-primary font-medium transition-all whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               确定
             </button>

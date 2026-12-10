@@ -111,7 +111,7 @@ export const SchemaForm: React.FC<SchemaFormProps> = ({ schema, value, onChange,
   if (!node) return null
   return (
     <SecretClearContext.Provider value={onClearSecret}>
-      {errors[''] && <p className="text-sm text-red-500 mb-4">{errors['']}</p>}
+      {errors[''] && <p className="text-sm text-red-500 mb-4 break-words [overflow-wrap:anywhere]">{errors['']}</p>}
       <SchemaField node={node} value={value} onChange={onChange} path={[]} errors={errors} depth={0} />
     </SecretClearContext.Provider>
   )
@@ -156,32 +156,38 @@ export const SchemaSettings: React.FC<SchemaSettingsProps> = ({ fields, sections
   )
 
   return (
-    <div className="card p-6">
-      <div className="flex items-center gap-3 mb-6">
-        {plugin
-          ? <PluginIcon plugin={plugin} className="w-12 h-12 rounded-xl" fill="gradient-primary-br text-white" size={24} />
-          : <div className="w-12 h-12 rounded-xl gradient-primary-br flex-shrink-0" />}
-        <div className="min-w-0">
-          <h3 className="text-lg font-semibold text-theme">{plugin ? pluginTitle(plugin) : ''}</h3>
-          {description && <p className="text-sm text-theme-secondary">{description}</p>}
+    <div className="card p-4 sm:p-6">
+      <div className="mb-6 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-3">
+        <div className="flex items-center gap-3 min-w-0 sm:flex-1">
+          {plugin
+            ? <PluginIcon plugin={plugin} className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl" fill="gradient-primary-br text-white" size={22} />
+            : <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl gradient-primary-br flex-shrink-0" />}
+          <div className="flex-1 min-w-0">
+            <h3 className="text-base sm:text-lg font-semibold text-theme break-words">{plugin ? pluginTitle(plugin) : ''}</h3>
+            {description && <p className="hidden sm:block text-sm text-theme-secondary break-words">{description}</p>}
+          </div>
         </div>
-        <div className="flex-1" />
-        {links?.map(link => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-pink-500 hover:bg-pink-50 dark:hover:bg-pink-900/30 rounded-lg transition-colors flex-shrink-0"
-          >
-            <ExternalLink size={16} />
-            {link.label}
-          </a>
-        ))}
+        {description && <p className="sm:hidden text-sm text-theme-secondary break-words leading-relaxed">{description}</p>}
+        {links && links.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:ml-auto shrink-0">
+            {links.map(link => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-pink-500 bg-pink-500/10 sm:bg-transparent hover:bg-pink-500/15 dark:hover:bg-pink-900/30 rounded-lg transition-colors whitespace-nowrap flex-shrink-0"
+              >
+                <ExternalLink size={15} className="shrink-0" />
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       {config.error ? (
-        <p className="text-sm text-red-500">加载配置失败：{config.error}</p>
+        <p className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">加载配置失败：{config.error}</p>
       ) : config.value === null ? (
         <div className="flex justify-center py-10"><Loader2 size={32} className="animate-spin text-pink-500" /></div>
       ) : (
@@ -194,7 +200,7 @@ export const SchemaSettings: React.FC<SchemaSettingsProps> = ({ fields, sections
           ))}
           {extra !== undefined && extra !== null && <div className="mt-6">{extra}</div>}
           <div className="mt-6 flex justify-end">
-            <button onClick={() => config.save()} disabled={config.saving} className="btn-primary flex items-center gap-2">
+            <button onClick={() => config.save()} disabled={config.saving} className="btn-primary inline-flex items-center gap-2 whitespace-nowrap shrink-0">
               {config.saving ? <Loader2 size={20} className="animate-spin" /> : <Save size={20} />}
               {config.saving ? '保存中...' : '保存配置'}
             </button>

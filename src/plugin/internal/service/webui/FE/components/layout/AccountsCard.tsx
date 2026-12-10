@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import type { BotInfo } from '@luckylillia-dev/plugin-sdk/webui'
 import { useBots } from '../../stores/botsStore'
@@ -45,13 +45,25 @@ const Avatar: React.FC<{ bot: BotInfo }> = ({ bot }) => {
 const AccountsCard: React.FC = () => {
   const bots = useBots(state => state.bots) ?? []
   const [unfolded, setUnfolded] = useState(false)
+  const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767.98px)').matches)
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767.98px)')
+    const change = () => setCompact(media.matches)
+    media.addEventListener('change', change)
+    return () => media.removeEventListener('change', change)
+  }, [])
+
   const sorted = [...bots].sort((a, b) => rank(a) - rank(b))
-  const folds = sorted.length > UNFOLDED
-  const shown = folds && !unfolded ? sorted.slice(0, FOLDED) : sorted
+  // On mobile, fold sooner so the navigation list keeps priority vertical space
+  const foldThreshold = compact ? 2 : UNFOLDED
+  const foldedCount = compact ? 1 : FOLDED
+  const folds = sorted.length > foldThreshold
+  const shown = folds && !unfolded ? sorted.slice(0, foldedCount) : sorted
 
   return (
-    <div className='p-3'>
-      <div className='fill-quiet r-card p-2 max-h-[45vh] overflow-y-auto'>
+    <div className='px-3 pb-3 pt-1.5 md:p-3'>
+      <div className='bg-black/[0.035] dark:bg-white/[0.06] md:bg-transparent md:fill-quiet r-card p-2 max-h-[30vh] md:max-h-[45vh] overflow-y-auto overscroll-contain'>
         {shown.length ? shown.map(bot => (
           <div key={bot.sid} className='flex items-center gap-3 px-1 py-1' title={`${protocolOf(bot)} · ${statusOf(bot).label}`}>
             <Avatar bot={bot} />
@@ -78,7 +90,7 @@ const AccountsCard: React.FC = () => {
             onClick={() => setUnfolded(!unfolded)}
             className='w-full mt-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs text-theme-muted hover:text-theme hover:bg-theme-item-hover transition-colors'
           >
-            {unfolded ? <><ChevronUp size={14} />收起</> : <><ChevronDown size={14} />还有 {sorted.length - FOLDED} 个账号</>}
+            {unfolded ? <><ChevronUp size={14} />收起</> : <><ChevronDown size={14} />还有 {sorted.length - foldedCount} 个账号</>}
           </button>
         )}
       </div>

@@ -77,7 +77,7 @@ export default defineConfig({
       allow: [path.resolve(__dirname, '../../../../../..')],
     },
     proxy: {
-      '^/i/[^/]+/(api|plugin-webui|plugin-assets|face)(/|$)': {
+      '^/i/[^/]+/(api|plugin-webui|plugin-assets|face|webqq-official-face)(/|$)': {
         target: backend,
         changeOrigin: false,
       },
@@ -95,6 +95,10 @@ export default defineConfig({
         changeOrigin: false,
       },
       '/face': {
+        target: backend,
+        changeOrigin: false,
+      },
+      '/webqq-official-face': {
         target: backend,
         changeOrigin: false,
       },

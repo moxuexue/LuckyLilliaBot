@@ -11,7 +11,7 @@ import { canRestart, requestRestart } from './hostLifecycle'
 import { currentInstance } from '@/common/instance'
 import { runningInstances } from './instanceLock'
 import { isManaged } from './manager/protocol'
-import { FAILED_RUNTIME_DIR_NAME, inContainer, RELEASE_NAMES, runtimeDir, RUNTIME_DIR_NAME } from './runtime'
+import { dataDirOf, FAILED_RUNTIME_DIR_NAME, inContainer, RELEASE_NAMES, runtimeDir, RUNTIME_DIR_NAME } from './runtime'
 import { isExactVersion, matches, Registries, RegistryError, type PackageVersion, type RegistryClient } from '../plugin/internal/tool/market/registry'
 import { DEFAULT_GITHUB_MIRRORS, isGitHubMirror } from '../plugin/internal/tool/market/github-source'
 import { MarketSchema, marketSettings, registriesOf, type MarketSettings } from '../plugin/internal/tool/market/settings'
@@ -32,7 +32,11 @@ export const AUTO_CHECK_DELAY = 15_000
 export const AUTO_CHECK_INTERVAL = 6 * 60 * 60 * 1000
 /** Persistent release notes cache under data/state/, shared across restarts */
 export const RELEASE_NOTES_CACHE_FILE = 'release-notes-cache.json'
-export const releaseNotesCachePath = (cwd = process.cwd()) => path.join(cwd, 'data', 'state', RELEASE_NOTES_CACHE_FILE)
+export const releaseNotesCachePath = (cwd = process.cwd(), env: NodeJS.ProcessEnv = process.env) => {
+  const stateOverride = env.LLBOT_STATE_DIR?.trim()
+  const stateDir = stateOverride ? path.resolve(cwd, stateOverride) : path.join(dataDirOf(cwd, env), 'state')
+  return path.join(stateDir, RELEASE_NOTES_CACHE_FILE)
+}
 const RELEASE_NOTES_CACHE_TTL = 24 * 60 * 60 * 1000
 const EMPTY_RELEASE_NOTES_CACHE_TTL = 10 * 60 * 1000
 const RELEASE_NOTES_CACHE_MAX = 20

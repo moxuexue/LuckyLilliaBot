@@ -53,31 +53,33 @@ const Toast: React.FC<ToastProps> = ({ message, type = 'success', duration = 300
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       inert={!isVisible}
-      className={`flex items-center gap-3 px-4 py-3 glass glass-thick glass-dense r-card text-theme transition-all duration-300 ${
+      className={`flex ${action ? 'items-start sm:items-center' : 'items-center'} gap-3 px-3.5 sm:px-4 py-3 glass glass-thick glass-dense r-card text-theme transition-all duration-300 max-w-full ${
         isVisible ? 'pointer-events-auto translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'
       }`}
-      style={{ minWidth: '300px', maxWidth: '520px' }}
+      style={{ minWidth: 'min(300px, calc(100vw - 2rem))', maxWidth: 'min(520px, calc(100vw - 2rem))' }}
     >
-      <div className={`flex-shrink-0 ${iconColor[type]}`}>{icons[type]}</div>
-      <p className="flex-1 text-sm font-medium break-words">{message}</p>
-      {action && (
-        <button
-          type="button"
-          onClick={() => {
-            action.onClick();
-            dismiss();
-          }}
-          className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-pink-600 dark:text-pink-400 bg-pink-500/10 hover:bg-pink-500/20 whitespace-nowrap transition-colors"
-        >
-          {action.label}
-          <ArrowRight size={13} />
-        </button>
-      )}
+      <div className={`flex-shrink-0 ${action ? 'mt-0.5 sm:mt-0' : ''} ${iconColor[type]}`}>{icons[type]}</div>
+      <div className={`flex-1 min-w-0 ${action ? 'flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3' : ''}`}>
+        <p className="flex-1 min-w-0 text-sm font-medium break-words [overflow-wrap:anywhere]">{message}</p>
+        {action && (
+          <button
+            type="button"
+            onClick={() => {
+              action.onClick();
+              dismiss();
+            }}
+            className="flex-shrink-0 self-start sm:self-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-pink-600 dark:text-pink-400 bg-pink-500/10 hover:bg-pink-500/20 whitespace-nowrap transition-colors"
+          >
+            {action.label}
+            <ArrowRight size={13} />
+          </button>
+        )}
+      </div>
       <button
         type="button"
         onClick={dismiss}
         aria-label="关闭提示"
-        className="flex-shrink-0 text-theme-muted hover:text-theme transition-colors"
+        className={`flex-shrink-0 ${action ? 'mt-0.5 sm:mt-0' : ''} text-theme-muted hover:text-theme transition-colors`}
       >
         <X size={18} />
       </button>

@@ -88,24 +88,31 @@ const DependencyList: React.FC<DependencyListProps> = ({ plugin, plugins }) => {
             const tone = dep.state === 'active' ? 'text-green-500' : blocked ? 'text-red-500' : 'text-amber-500'
             const enableable = dep.state === 'disabled' ? dep.entries.filter(id => byId.get(id)?.disabled) : []
             return (
-              <li key={dep.name} className="flex flex-wrap items-start gap-2 text-sm">
-                <Icon size={16} className={`mt-0.5 flex-shrink-0 ${tone}`} />
-                <div className="min-w-0 flex-1">
-                  <span className="text-theme break-words">{entry ? pluginTitle(entry) : dep.name}</span>
-                  <p className="text-xs text-theme-hint font-mono break-all">{dep.name} · {dep.range}</p>
-                  <p className="text-xs text-theme-muted">{explainPackage(dep)}</p>
+              <li key={dep.name} className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 text-sm">
+                <div className="flex items-start gap-2 min-w-0 flex-1">
+                  <Icon size={16} className={`mt-0.5 flex-shrink-0 ${tone}`} />
+                  <div className="min-w-0 flex-1">
+                    <span className="text-theme break-words [overflow-wrap:anywhere]">{entry ? pluginTitle(entry) : dep.name}</span>
+                    <p className="text-xs text-theme-hint font-mono break-all">{dep.name} · {dep.range}</p>
+                    <p className="text-xs text-theme-muted">{explainPackage(dep)}</p>
+                  </div>
                 </div>
-                {enableable.map(id => (
-                  <button
-                    key={id}
-                    type="button"
-                    disabled={enabling !== null || trusting !== null}
-                    onClick={() => enable(id)}
-                    className="btn-glass text-xs px-3 py-1.5 flex-shrink-0"
-                  >
-                    启用{quote(id)}
-                  </button>
-                ))}
+                {enableable.length > 0 && (
+                  <div className="flex flex-wrap justify-end gap-1.5 shrink-0 max-w-full">
+                    {enableable.map(id => (
+                      <button
+                        key={id}
+                        type="button"
+                        disabled={enabling !== null || trusting !== null}
+                        onClick={() => enable(id)}
+                        title={`启用${quote(id)}`}
+                        className="btn-glass text-xs px-3 py-1.5 max-w-full truncate shrink-0"
+                      >
+                        启用{quote(id)}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </li>
             )
           })}

@@ -63,8 +63,8 @@ const PluginUninstallDialog: React.FC<PluginUninstallDialogProps> = ({ title, pa
         </label>
         <p className="mt-1 text-xs text-theme-muted">{keepConfig ? '重新安装时恢复当前 Bot 实例中各条目的配置，插件保持停用。' : '同时删除当前 Bot 实例中此插件全部条目的配置，重新安装需重新设置。'}</p>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <button ref={cancel} type="button" autoFocus onClick={onClose} className="btn-glass">取消</button>
-          <button type="button" disabled={busy} onClick={() => onConfirm(keepConfig)} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 disabled:opacity-40 disabled:pointer-events-none">确认{action}</button>
+          <button ref={cancel} type="button" autoFocus onClick={onClose} className="btn-glass whitespace-nowrap shrink-0">取消</button>
+          <button type="button" disabled={busy} onClick={() => onConfirm(keepConfig)} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 whitespace-nowrap shrink-0 disabled:opacity-40 disabled:pointer-events-none">确认{action}</button>
         </div>
       </div>
     </dialog>,

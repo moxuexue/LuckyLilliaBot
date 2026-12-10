@@ -178,45 +178,45 @@ const LogViewer: React.FC = () => {
         </div>
         {/* 移动端布局 */}
         <div className="md:hidden space-y-3">
-          {/* 标题行 */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md flex-shrink-0">
-              <Terminal size={20} className="text-white" />
-            </div>
-            <div className="min-w-0">
-              <h3 className="text-base font-semibold text-theme">实时日志</h3>
-              <div className="flex items-center gap-2 text-xs">
-                <span className={`flex items-center gap-1 px-2 py-0.5 rounded-full flex-shrink-0 ${connected ? 'bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400'}`}>
-                  <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-green-500' : 'bg-red-500'}`} />
-                  {connected ? '已连接' : '未连接'}
-                </span>
-                <span className="text-theme-muted truncate">{isPaused ? `已暂停 (${pausedLogsRef.current.length} 条待显示)` : `${logs.length} 条日志`}</span>
+          {/* 标题与快捷操作 */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md flex-shrink-0">
+                <Terminal size={18} className="text-white" />
               </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold text-theme leading-tight">实时日志</h3>
+                <div className="flex items-center gap-1.5 text-xs mt-0.5">
+                  <span className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0 ${connected ? 'bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400'}`}>
+                    <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-green-500' : 'bg-red-500'}`} />
+                    {connected ? '已连接' : '未连接'}
+                  </span>
+                  <span className="text-theme-muted truncate">{isPaused ? `已暂停 (${pausedLogsRef.current.length})` : `${logs.length} 条`}</span>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <button onClick={() => setAutoScroll(!autoScroll)} aria-label={autoScroll ? '自动滚动已开启' : '自动滚动已关闭'} className={`p-2 rounded-lg transition-all ${autoScroll ? 'gradient-primary text-white shadow-md' : 'bg-theme-input text-theme-secondary hover:bg-theme-item-hover'}`} title={autoScroll ? '自动滚动已开启' : '自动滚动已关闭'}><ArrowDown size={16} /></button>
+              <button onClick={isPaused ? handleResume : handlePause} aria-label={isPaused ? '继续' : '暂停'} className={`p-2 rounded-lg transition-all ${isPaused ? 'bg-gradient-to-br from-green-500 to-emerald-500 text-white shadow-md' : 'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md'}`} title={isPaused ? '继续' : '暂停'}>{isPaused ? <Play size={16} /> : <Pause size={16} />}</button>
+              <button onClick={handleClear} aria-label="清空日志" className="p-2 bg-gradient-to-br from-red-500 to-pink-500 text-white rounded-lg shadow-md hover:shadow-lg transition-all" title="清空日志"><Trash2 size={16} /></button>
             </div>
           </div>
           {/* 搜索框 */}
-          <input type="text" placeholder="搜索日志..." value={filter} onChange={(e) => setFilter(e.target.value)} className="w-full px-3 py-2 text-sm bg-theme-input border border-theme-input rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-theme placeholder:text-theme-hint" />
-          {/* 筛选和操作按钮 */}
-          <div className="flex items-center justify-between">
-            <div className="flex r-control overflow-hidden fill-quiet p-0.5 gap-0.5">
-              {LOG_LEVELS.map((item) => (
-                <button key={item.value} onClick={() => setLevelFilter(item.value)} className={`px-2 py-1.5 text-xs font-medium r-inner transition-all ${levelFilter === item.value ? 'gradient-primary-br text-white shadow-sm' : 'text-theme-secondary hover:bg-theme-item-hover'}`}>
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-1">
-              <button onClick={() => setAutoScroll(!autoScroll)} className={`p-1.5 rounded-lg transition-all ${autoScroll ? 'gradient-primary text-white shadow-md' : 'bg-theme-input text-theme-secondary hover:bg-theme-item-hover'}`} title={autoScroll ? '自动滚动已开启' : '自动滚动已关闭'}><ArrowDown size={16} /></button>
-              <button onClick={isPaused ? handleResume : handlePause} className={`p-1.5 rounded-lg transition-all ${isPaused ? 'bg-gradient-to-br from-green-500 to-emerald-500 text-white shadow-md' : 'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md'}`} title={isPaused ? '继续' : '暂停'}>{isPaused ? <Play size={16} /> : <Pause size={16} />}</button>
-              <button onClick={handleClear} className="p-1.5 bg-gradient-to-br from-red-500 to-pink-500 text-white rounded-lg shadow-md hover:shadow-lg transition-all" title="清空日志"><Trash2 size={16} /></button>
-            </div>
+          <input type="text" placeholder="搜索日志..." value={filter} onChange={(e) => setFilter(e.target.value)} className="w-full px-3 py-2 text-base md:text-sm bg-theme-input border border-theme-input rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-theme placeholder:text-theme-hint" />
+          {/* 日志级别筛选 */}
+          <div className="grid grid-cols-5 r-control overflow-hidden fill-quiet p-0.5 gap-0.5">
+            {LOG_LEVELS.map((item) => (
+              <button key={item.value} onClick={() => setLevelFilter(item.value)} className={`px-1 py-1.5 text-xs font-medium whitespace-nowrap text-center r-inner transition-all ${levelFilter === item.value ? 'gradient-primary-br text-white shadow-sm' : 'text-theme-secondary hover:bg-theme-item-hover'}`}>
+                {item.label}
+              </button>
+            ))}
           </div>
         </div>
         <LogFileSwitch />
       </div>
 
-      <div className="card p-4">
-        <div ref={containerRef} onScroll={handleScroll} className="h-[calc(100vh-240px)] overflow-auto pr-2">
+      <div className="card p-3 sm:p-4">
+        <div ref={containerRef} onScroll={handleScroll} className="h-[calc(100dvh-260px)] md:h-[calc(100vh-240px)] min-h-[320px] overflow-auto pr-0 md:pr-2">
           {filteredLogs.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-theme-hint">
               <Terminal size={48} className="mb-3 opacity-50" /><p className="text-sm">等待日志...</p>
@@ -230,9 +230,9 @@ const LogViewer: React.FC = () => {
                     <div key={`${log.timestamp}-${startIndex + index}`} className={`p-2.5 rounded-lg ${style.bg} hover:shadow-sm transition-shadow`}>
                       <div className="flex items-start gap-2">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-0.5">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-0.5">
                             <span className="text-xs text-theme-hint font-mono">{log.dateTimeStr}</span>
-                            <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${style.badge}`}>{log.type.toUpperCase()}</span>
+                            <span className={`text-xs font-medium px-1.5 py-0.5 rounded whitespace-nowrap ${style.badge}`}>{log.type.toUpperCase()}</span>
                           </div>
                           <p className="text-sm text-theme-secondary whitespace-pre-wrap break-all font-mono">
                             <span className="font-semibold text-theme" title={log.source}>[{log.plugin?.title || log.source || '系统'}]</span>{' '}{log.content}

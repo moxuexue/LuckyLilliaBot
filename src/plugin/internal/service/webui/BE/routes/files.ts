@@ -55,9 +55,20 @@ async function directoryOf(requested: string): Promise<string> {
   }
 }
 
+function defaultHomeDir(): string {
+  try {
+    const home = os.homedir()
+    if (home && !(process.platform === 'android' && home === '/' && !process.env.HOME)) return home
+  } catch {
+    // Some Android sandboxes cannot resolve pw_dir when HOME is unset
+  }
+  return process.cwd()
+}
+
 /** Names only, never contents, of the machine the bot runs on: the WebUI's file picker, opened from anywhere */
 export async function listDirectory(requested: string | undefined, withRoots = false): Promise<FsListing> {
-  const dir = await directoryOf(requested?.trim() || os.homedir())
+  const home = defaultHomeDir()
+  const dir = await directoryOf(requested?.trim() || home)
   const dirents = await readdir(dir, { withFileTypes: true })
   const entries = (await Promise.all(dirents.map(async (dirent): Promise<FsEntry | undefined> => {
     const full = path.join(dir, dirent.name)
@@ -74,7 +85,7 @@ export async function listDirectory(requested: string | undefined, withRoots = f
     entries: entries.slice(0, LIMIT),
     truncated: entries.length > LIMIT,
     ...withRoots && { roots: await roots() },
-    home: os.homedir(),
+    home,
   }
 }
 

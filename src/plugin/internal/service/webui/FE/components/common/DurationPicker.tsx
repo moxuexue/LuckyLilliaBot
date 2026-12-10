@@ -61,13 +61,13 @@ export const DurationPicker: React.FC<DurationPickerProps> = ({
     updateValue(days, hours, minutes, newSeconds)
   }
 
-  const cols = showSeconds ? 4 : 3
-  const inputClassName = "w-full px-2 py-2 text-center bg-theme-input border border-theme-input rounded-lg text-theme focus:outline-none focus:ring-2 focus:ring-pink-500/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+  const cols = (maxDays > 0 ? 1 : 0) + 2 + (showSeconds ? 1 : 0)
+  const inputClassName = "w-full min-w-0 px-1.5 sm:px-2 py-2 text-center bg-theme-input border border-theme-input rounded-lg text-theme focus:outline-none focus:ring-2 focus:ring-pink-500/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
 
   return (
-    <div className={`grid gap-2`} style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+    <div className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
       {maxDays > 0 && (
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center min-w-0">
           <input
             type="number"
             min={0}
@@ -76,10 +76,10 @@ export const DurationPicker: React.FC<DurationPickerProps> = ({
             onChange={(e) => handleDaysChange(parseInt(e.target.value) || 0)}
             className={inputClassName}
           />
-          <span className="text-xs text-theme-secondary mt-1">天</span>
+          <span className="text-xs text-theme-secondary mt-1 whitespace-nowrap">天</span>
         </div>
       )}
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center min-w-0">
         <input
           type="number"
           min={0}
@@ -88,9 +88,9 @@ export const DurationPicker: React.FC<DurationPickerProps> = ({
           onChange={(e) => handleHoursChange(parseInt(e.target.value) || 0)}
           className={inputClassName}
         />
-        <span className="text-xs text-theme-secondary mt-1">小时</span>
+        <span className="text-xs text-theme-secondary mt-1 whitespace-nowrap">小时</span>
       </div>
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center min-w-0">
         <input
           type="number"
           min={0}
@@ -99,10 +99,10 @@ export const DurationPicker: React.FC<DurationPickerProps> = ({
           onChange={(e) => handleMinutesChange(parseInt(e.target.value) || 0)}
           className={inputClassName}
         />
-        <span className="text-xs text-theme-secondary mt-1">分钟</span>
+        <span className="text-xs text-theme-secondary mt-1 whitespace-nowrap">分钟</span>
       </div>
       {showSeconds && (
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center min-w-0">
           <input
             type="number"
             min={0}
@@ -111,7 +111,7 @@ export const DurationPicker: React.FC<DurationPickerProps> = ({
             onChange={(e) => handleSecondsChange(parseInt(e.target.value) || 0)}
             className={inputClassName}
           />
-          <span className="text-xs text-theme-secondary mt-1">秒</span>
+          <span className="text-xs text-theme-secondary mt-1 whitespace-nowrap">秒</span>
         </div>
       )}
     </div>

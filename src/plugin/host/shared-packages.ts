@@ -2,9 +2,10 @@ import { createHash, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { lstat, mkdir, readFile, readdir, readlink, realpath, rename, rm, writeFile } from 'node:fs/promises'
 import net, { type AddressInfo } from 'node:net'
-import { hostname, tmpdir } from 'node:os'
+import { hostname } from 'node:os'
 import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
+import { writableTmpDir } from '@/common/dataDir'
 import { isManaged, isManagerMessage, type InstanceMessage } from '@/main/manager/protocol'
 import { cleanupRemovedPackages, scannedPackagePath } from './package-location'
 
@@ -158,7 +159,7 @@ async function environmentIdentity(): Promise<string> {
 
 /** The same user's readonly readers must be discoverable by writable peers without writing the package root. */
 function localPeerDirectory(root: string): string {
-  return path.join(tmpdir(), 'llbot-plugin-peers', createHash('sha256').update(root).digest('hex'))
+  return path.join(writableTmpDir(), 'llbot-plugin-peers', createHash('sha256').update(root).digest('hex'))
 }
 
 /** Resolve aliases before grouping. Packages in the same physical directory have one writer. */

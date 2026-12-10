@@ -67,46 +67,54 @@ const InstanceTerminalView: React.FC<InstanceTerminalViewProps> = ({ instanceNam
   }
 
   return (
-    <div className="card overflow-hidden flex flex-col" style={{ height: 'calc(100vh - 5rem)', minHeight: '360px' }}>
-      <div className="flex items-center gap-3 px-4 py-3 hairline-b flex-shrink-0">
-        <Terminal size={18} className="text-pink-500 flex-shrink-0" />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-semibold text-theme truncate">终端日志 · {instanceName}</h2>
-            {phase && (
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-theme-item text-theme-muted flex-shrink-0">
-                {PHASE_LABEL[phase]}
-              </span>
-            )}
+    <div className="card overflow-hidden flex flex-col h-[calc(100dvh-7rem)] md:h-[calc(100dvh-5rem)] min-h-[360px]">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 px-4 py-3 hairline-b flex-shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+          <Terminal size={18} className="text-pink-500 flex-shrink-0" />
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-theme truncate">终端日志 · {instanceName}</h2>
+              {phase && (
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-theme-item text-theme-muted whitespace-nowrap flex-shrink-0">
+                  {PHASE_LABEL[phase]}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-theme-muted">保留最近 {lines.length} 行标准输出，自动刷新</p>
           </div>
-          <p className="text-xs text-theme-muted">保留最近 {lines.length} 行标准输出，自动刷新</p>
         </div>
-        <button
-          type="button"
-          onClick={() => void load(false)}
-          disabled={loading}
-          className="btn-glass text-xs px-3 py-1.5 inline-flex items-center gap-1.5"
-        >
-          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-          <span className="hidden sm:inline">刷新</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => void copyLogs()}
-          disabled={lines.length === 0}
-          className="btn-glass text-xs px-3 py-1.5 inline-flex items-center gap-1.5 disabled:opacity-40"
-        >
-          <Copy size={14} />
-          <span className="hidden sm:inline">复制</span>
-        </button>
-        <button
-          type="button"
-          onClick={onBack}
-          className="btn-glass text-xs px-3 py-1.5 inline-flex items-center gap-1.5"
-        >
-          <ArrowLeft size={14} />
-          <span>返回页面</span>
-        </button>
+        <div className="flex items-center justify-end gap-1.5 sm:gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => void load(false)}
+            disabled={loading}
+            aria-label="刷新"
+            title="刷新"
+            className="btn-glass text-xs px-3 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+          >
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+            <span className="hidden sm:inline">刷新</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => void copyLogs()}
+            disabled={lines.length === 0}
+            aria-label="复制"
+            title="复制"
+            className="btn-glass text-xs px-3 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-40"
+          >
+            <Copy size={14} />
+            <span className="hidden sm:inline">复制</span>
+          </button>
+          <button
+            type="button"
+            onClick={onBack}
+            className="btn-glass text-xs px-3 py-1.5 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+          >
+            <ArrowLeft size={14} />
+            <span>返回页面</span>
+          </button>
+        </div>
       </div>
 
       <div

@@ -9,7 +9,7 @@ export const GLYPH = 'text-white drop-shadow-[0_1px_1.4px_rgba(0,0,0,0.5)]'
 // Decoupled from the ring: ring hues run down to 2.28:1 under a white glyph, rose holds 3.67:1.
 const CHIP_GRADIENT = 'linear-gradient(135deg, #f43f5e, #ec4899)'
 
-const CHIP = 'shrink-0 whitespace-nowrap text-xs text-theme-muted bg-theme-item px-2 py-0.5 rounded-full'
+const CHIP = 'inline-block max-w-full truncate text-xs text-theme-muted bg-theme-item px-2 py-0.5 rounded-full'
 
 // Rings encode the metric, not the card, so every resource card draws CPU and memory the same way.
 const CPU_RING: [string, string] = ['#ec4899', '#f43f5e']
@@ -61,9 +61,9 @@ const PieChart: React.FC<{
   const offset = circumference - (percent / 100) * circumference
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="transform -rotate-90">
+    <div className="flex flex-col items-center min-w-0 flex-1 text-center">
+      <div className="relative shrink-0 w-[5.25rem] h-[5.25rem] sm:w-[6.25rem] sm:h-[6.25rem]">
+        <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full transform -rotate-90">
           <defs>
             <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor={gradientColors[0]} />
@@ -86,16 +86,16 @@ const PieChart: React.FC<{
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center shadow-md"
+            className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center shadow-md"
             style={{ background: CHIP_GRADIENT }}
           >
             {icon}
           </div>
-          <span className="text-sm font-bold text-theme mt-1">{percent.toFixed(1)}%</span>
+          <span className="text-xs sm:text-sm font-bold text-theme mt-0.5 sm:mt-1 tnum">{percent.toFixed(1)}%</span>
         </div>
       </div>
-      <p className="text-xs font-semibold text-theme mt-2">{label}</p>
-      <p className="text-xs text-theme-muted">{displayValue}</p>
+      <p className="text-xs font-semibold text-theme mt-1.5 sm:mt-2">{label}</p>
+      <p className="text-xs text-theme-muted max-w-full truncate" title={displayValue}>{displayValue}</p>
     </div>
   )
 }
@@ -113,25 +113,25 @@ const ResourceCard: React.FC<{
   memGradientId: string
 }> = ({ title, version, icon, gradient, cpu, memory, totalMemory, memoryPercent, cpuGradientId, memGradientId }) => (
   <>
-    <div className="flex items-center gap-2 mb-4">
-      <div className={`w-8 h-8 rounded-lg ${gradient} flex items-center justify-center shadow-md`}>
+    <div className="flex items-center gap-2 mb-3 sm:mb-4 min-w-0">
+      <div className={`w-8 h-8 shrink-0 rounded-lg ${gradient} flex items-center justify-center shadow-md`}>
         {icon}
       </div>
-      <h4 className="text-sm font-semibold text-theme">{title}</h4>
+      <h4 className="text-sm font-semibold text-theme shrink-0 whitespace-nowrap">{title}</h4>
       {version && (
-        <div className="ml-auto flex items-center gap-1.5">
-          <span className={CHIP}>{version}</span>
+        <div className="ml-auto flex items-center gap-1.5 min-w-0 max-w-[60%]">
+          <span className={CHIP} title={version}>{version}</span>
         </div>
       )}
     </div>
-    <div className="flex justify-around">
+    <div className="flex justify-around gap-2">
       <PieChart
         value={cpu}
         gradientId={cpuGradientId}
         gradientColors={CPU_RING}
         label="CPU"
         displayValue={`${cpu.toFixed(1)}%`}
-        icon={<Cpu size={16} className={GLYPH} />}
+        icon={<Cpu className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${GLYPH}`} />}
       />
       <PieChart
         value={memoryPercent}
@@ -139,7 +139,7 @@ const ResourceCard: React.FC<{
         gradientColors={MEM_RING}
         label="内存"
         displayValue={`${formatBytes(memory)} / ${formatBytes(totalMemory)}`}
-        icon={<HardDrive size={16} className={GLYPH} />}
+        icon={<HardDrive className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${GLYPH}`} />}
       />
     </div>
   </>
@@ -161,11 +161,11 @@ export const UptimeCard: React.FC = () => {
   return (
     <div className="h-full flex flex-col">
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-10 h-10 rounded-xl gradient-primary-br flex items-center justify-center shadow-md">
+        <div className="w-10 h-10 shrink-0 rounded-xl gradient-primary-br flex items-center justify-center shadow-md">
           <Clock size={20} className={GLYPH} />
         </div>
-        <h3 className="text-base font-semibold text-theme">运行时间</h3>
-        <div className="ml-auto flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 dark:text-green-400 text-xs font-medium">
+        <h3 className="text-base font-semibold text-theme min-w-0 truncate">运行时间</h3>
+        <div className="ml-auto flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 dark:text-green-400 text-xs font-medium whitespace-nowrap shrink-0">
           <Zap size={12} />
           运行中
         </div>

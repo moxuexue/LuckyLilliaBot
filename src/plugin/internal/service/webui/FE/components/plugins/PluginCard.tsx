@@ -54,7 +54,7 @@ interface PluginCardProps {
 
 const actionButton = 'p-2 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none'
 const listActionButton = 'p-1.5 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none'
-const compactButton = 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none'
+const compactButton = 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors disabled:opacity-40 disabled:pointer-events-none'
 const quietState = 'bg-theme-item text-theme-muted'
 
 const ProgressBar: React.FC<{ progress: PluginPackageProgress; compact?: boolean }> = ({ progress, compact }) => (
@@ -191,22 +191,22 @@ const PluginCard: React.FC<PluginCardProps> = ({
       {scope && <p className={`text-xs text-theme-muted ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`}>生效范围：{scope}</p>}
 
       {plugin?.listenerError && (
-        <div className={`flex items-center gap-3 ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`}>
-          <p className="flex-1 text-xs text-red-500 truncate" title={plugin.listenerError.message}>
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`}>
+          <p className="flex-1 min-w-0 text-xs text-red-500 break-words [overflow-wrap:anywhere] line-clamp-2" title={plugin.listenerError.message}>
             处理消息时出错 {plugin.listenerError.count} 次：{plugin.listenerError.message}
           </p>
-          <button type="button" onClick={dismissError} className="btn-glass text-xs px-3 py-1.5 flex-shrink-0">知道了</button>
+          <button type="button" onClick={dismissError} className="btn-glass text-xs px-3 py-1.5 self-end sm:self-auto whitespace-nowrap flex-shrink-0">知道了</button>
         </div>
       )}
 
       {conflicts?.map(conflict => (
-        <p key={conflict.service} className={`text-xs text-amber-600 dark:text-amber-400 ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`}>
+        <p key={conflict.service} className={`text-xs text-amber-600 dark:text-amber-400 break-words ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`}>
           和{conflict.with.map(other => `「${pluginTitle(other)}」`).join('、')}都提供 {conflict.service}，同时只能运行一个
         </p>
       ))}
 
       {(clientError || failure) && (
-        <p className={`text-xs text-red-500 truncate ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`} title={clientError ?? failure?.message}>
+        <p className={`text-xs text-red-500 break-words [overflow-wrap:anywhere] line-clamp-3 ${layout === 'list' ? 'mt-1.5' : 'mt-3'}`} title={clientError ?? failure?.message}>
           {clientError ? `界面模块没能加载：${clientError}` : `${failure!.where}出错了：${failure!.message}`}
         </p>
       )}
@@ -237,7 +237,7 @@ const PluginCard: React.FC<PluginCardProps> = ({
         }`}
         data-plugin-card={packageName ?? plugin?.name}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 min-w-0">
           <PluginIcon
             plugin={icon}
             className="w-9 h-9 rounded-xl shrink-0"
@@ -245,7 +245,7 @@ const PluginCard: React.FC<PluginCardProps> = ({
             size={18}
             muted={!!plugin && !active}
           />
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-[9.5rem]">
             <div className="flex items-center gap-1.5 flex-wrap">
               <h4 className="min-w-0 text-sm font-semibold text-theme truncate max-w-full">{title}</h4>
               {instanceTag && <span className="text-[11px] text-theme-hint font-mono">{instanceTag}</span>}
@@ -264,7 +264,7 @@ const PluginCard: React.FC<PluginCardProps> = ({
             </div>
             <p className="text-xs text-theme-secondary truncate mt-0.5" title={subtitle}>{subtitle}</p>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1 shrink-0 ml-auto">
             {plugin && <SlotOutlet name="plugins.card.actions" props={{ plugin }} />}
             {isBusy && installed && !progress && <Loader2 size={15} className="mx-1 animate-spin text-theme-muted" aria-label="正在处理插件" />}
             {canUpdate && (

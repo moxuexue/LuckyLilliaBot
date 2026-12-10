@@ -45,13 +45,13 @@ const FilterInput: React.FC<{ label: string; hint: string; value: IdFilter | und
     <div className="space-y-2">
       <div className="flex items-center gap-3 flex-wrap">
         <span className="text-sm text-theme w-12 flex-shrink-0">{label}</span>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {MODES.map(option => (
             <button
               key={option.value}
               type="button"
               onClick={() => onChange(option.value === 'all' ? undefined : { mode: option.value, ids: ids(text) })}
-              className={`px-3 py-1 rounded-full text-xs transition-colors ${mode === option.value ? 'gradient-primary text-white' : 'bg-theme-item text-theme-secondary hover:text-theme'}`}
+              className={`px-3 py-1 rounded-full text-xs whitespace-nowrap transition-colors ${mode === option.value ? 'gradient-primary text-white' : 'bg-theme-item text-theme-secondary hover:text-theme'}`}
             >
               {option.label}
             </button>
@@ -84,13 +84,13 @@ const ScopeEditor: React.FC<ScopeEditorProps> = ({ value, onChange }) => {
   const set = (patch: Partial<EntryScope>) => onChange({ ...scope, ...patch })
   const platforms = [...new Set(['ntqq', 'qq', ...bots.map(bot => bot.platform), ...scope.platforms ?? []])]
   const accounts = [...new Set([...bots.map(bot => bot.sid), ...scope.bots ?? []])]
-  const chip = (on: boolean) => `px-3 py-1 rounded-full text-xs transition-colors ${on ? 'gradient-primary text-white' : 'bg-theme-item text-theme-secondary hover:text-theme'}`
+  const chip = (on: boolean) => `px-3 py-1 rounded-full text-xs whitespace-nowrap max-w-full truncate transition-colors ${on ? 'gradient-primary text-white' : 'bg-theme-item text-theme-secondary hover:text-theme'}`
 
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-3 flex-wrap">
         <span className="text-sm text-theme w-12 flex-shrink-0 pt-1">平台</span>
-        <div className="flex gap-1 flex-wrap flex-1">
+        <div className="flex gap-1 flex-wrap flex-1 min-w-0">
           {platforms.map(platform => (
             <button key={platform} type="button" className={chip(!!scope.platforms?.includes(platform))}
               onClick={() => set({ platforms: toggled(scope.platforms, platform, !scope.platforms?.includes(platform)) })}>
@@ -103,7 +103,7 @@ const ScopeEditor: React.FC<ScopeEditorProps> = ({ value, onChange }) => {
       {accounts.length > 1 && (
         <div className="flex items-start gap-3 flex-wrap">
           <span className="text-sm text-theme w-12 flex-shrink-0 pt-1">账号</span>
-          <div className="flex gap-1 flex-wrap flex-1">
+          <div className="flex gap-1 flex-wrap flex-1 min-w-0">
             {accounts.map(sid => {
               const bot = bots.find(other => other.sid === sid)
               return (
@@ -119,7 +119,7 @@ const ScopeEditor: React.FC<ScopeEditorProps> = ({ value, onChange }) => {
       )}
       <FilterInput label="群" hint="群号（官方机器人是群的 openid），一行一个或用逗号分开；只对一个平台算时写成 平台:群号" value={scope.guilds} onChange={guilds => set({ guilds })} />
       <FilterInput label="用户" hint="QQ 号（官方机器人是用户的 openid），一行一个或用逗号分开" value={scope.users} onChange={users => set({ users })} />
-      <label className="flex items-center gap-3 cursor-pointer">
+      <label className="flex flex-wrap items-center gap-x-3 gap-y-1.5 cursor-pointer">
         <span className="text-sm text-theme w-12 flex-shrink-0">私聊</span>
         <input type="checkbox" className="switch-toggle" checked={scope.direct !== false} onChange={e => set({ direct: e.target.checked ? undefined : false })} />
         <span className="text-xs text-theme-hint">关掉后私聊消息不交给它</span>

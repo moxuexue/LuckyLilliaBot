@@ -120,20 +120,20 @@ const QuickSetup: React.FC<{ configured: boolean; onComplete: () => void }> = ({
         {configured ? '扫码确认后，将替换当前机器人的 AppID 和 AppSecret。' : '使用手机 QQ 扫码确认，自动保存 AppID 和 AppSecret。'}
       </p>
       <div className="rounded-xl border border-theme-divider p-4">
-        {(!error || state) && <p className="text-sm text-theme-secondary" role="status">{message}</p>}
+        {(!error || state) && <p className="text-sm text-theme-secondary break-words [overflow-wrap:anywhere]" role="status">{message}</p>}
         {(creating || saving) && <Loader2 size={24} className="animate-spin mt-4 text-pink-500" />}
         {waiting && state.qrCode && (
           <img src={state.qrCode} alt="QQ 官方机器人配置二维码" className="mt-4 h-auto w-56 max-w-full rounded-xl bg-white p-2" />
         )}
         {waiting && state.url && (
           <a href={state.url} target="_blank" rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1 text-xs text-pink-500 hover:underline">
-            <ExternalLink size={14} />在浏览器中打开扫码页面
+            className="mt-3 inline-flex items-center gap-1 text-xs text-pink-500 hover:underline break-all">
+            <ExternalLink size={14} className="shrink-0" />在浏览器中打开扫码页面
           </a>
         )}
-        {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+        {error && <p role="alert" className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">{error}</p>}
         {retry && (
-          <button type="button" onClick={start} className="btn-primary mt-4 inline-flex items-center gap-2">
+          <button type="button" onClick={start} className="btn-primary mt-4 inline-flex items-center gap-2 whitespace-nowrap shrink-0">
             <RefreshCw size={16} />重新生成二维码
           </button>
         )}

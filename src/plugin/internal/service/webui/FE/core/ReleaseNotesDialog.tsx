@@ -69,7 +69,7 @@ const ReleaseNotesDialog: React.FC = () => {
 
   return (
     <Portal>
-      <div className="fixed inset-0 scrim flex items-center justify-center p-4" style={{ zIndex: 9000 }}>
+      <div className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4" style={{ zIndex: 9000 }}>
         <div
           role="dialog"
           aria-modal="true"
@@ -94,7 +94,7 @@ const ReleaseNotesDialog: React.FC = () => {
               title="关闭"
               aria-label="关闭"
               onClick={close}
-              className="p-2 -m-2 text-theme-hint hover:text-theme transition-colors"
+              className="p-2 -m-2 shrink-0 text-theme-hint hover:text-theme transition-colors"
             >
               <X size={22} />
             </button>
@@ -110,12 +110,12 @@ const ReleaseNotesDialog: React.FC = () => {
 
             {error && (
               <div role="alert" className="py-6 space-y-4">
-                <p className="text-sm text-red-500 break-words">读取更新日志失败：{error}</p>
+                <p className="text-sm text-red-500 break-words [overflow-wrap:anywhere]">读取更新日志失败：{error}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setAttempt(value => value + 1)}
-                    className="btn-glass text-sm flex items-center gap-1.5"
+                    className="btn-glass text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                   >
                     <RefreshCw size={15} />重试
                   </button>
@@ -123,7 +123,7 @@ const ReleaseNotesDialog: React.FC = () => {
                     href={githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary text-sm inline-flex items-center gap-1.5"
+                    className="btn-primary text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                   >
                     <ExternalLink size={15} />前往 GitHub 查看
                   </a>
@@ -143,36 +143,40 @@ const ReleaseNotesDialog: React.FC = () => {
             )}
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 hairline-t">
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-pink-500 hover:underline inline-flex items-center gap-1.5"
-            >
-              <ExternalLink size={15} />在 GitHub 查看
-            </a>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {canUpdate && (confirming ? (
-                <>
-                  <span className="text-xs text-theme-secondary">更新后 Bot 会自动重启，期间消息收发会中断一会儿</span>
-                  <button type="button" onClick={handleConfirmUpdate} className="btn-primary text-sm">确认更新</button>
-                  <button type="button" onClick={() => setConfirming(false)} className="btn-glass text-sm">取消</button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setConfirming(true)}
-                  className="btn-primary text-sm flex items-center gap-1.5"
+          <div className="shrink-0 px-4 py-3 sm:px-6 sm:py-4 hairline-t space-y-2.5">
+            {canUpdate && confirming ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <span className="text-xs text-theme-secondary leading-relaxed">更新后 Bot 会自动重启，期间消息收发会中断一会儿</span>
+                <div className="flex items-center justify-end gap-2 shrink-0">
+                  <button type="button" onClick={() => setConfirming(false)} className="btn-glass text-sm whitespace-nowrap shrink-0">取消</button>
+                  <button type="button" onClick={handleConfirmUpdate} className="btn-primary text-sm whitespace-nowrap shrink-0">确认更新</button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-pink-500 hover:underline inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
-                  <ArrowUpCircle size={16} />立即更新
-                </button>
-              ))}
-              {!confirming && (
-                <button type="button" onClick={close} className="btn-glass text-sm">关闭</button>
-              )}
-            </div>
+                  <ExternalLink size={15} />在 GitHub 查看
+                </a>
+
+                <div className="flex items-center gap-2 ml-auto shrink-0">
+                  {canUpdate && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirming(true)}
+                      className="btn-primary text-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                    >
+                      <ArrowUpCircle size={16} />立即更新
+                    </button>
+                  )}
+                  <button type="button" onClick={close} className="btn-glass text-sm whitespace-nowrap shrink-0">关闭</button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

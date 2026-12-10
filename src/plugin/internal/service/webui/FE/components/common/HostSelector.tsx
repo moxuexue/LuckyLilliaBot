@@ -82,7 +82,7 @@ export const HostSelector: React.FC<HostSelectorProps> = ({ value, onChange, int
   }
 
   return (
-    <div className='flex items-center gap-2'>
+    <div className='flex flex-col sm:flex-row sm:items-center gap-2'>
       <Select value={isCustom ? CUSTOM : value} options={options} onChange={select} className='flex-1 min-w-0' />
       {isCustom && (
         <input
@@ -90,7 +90,7 @@ export const HostSelector: React.FC<HostSelectorProps> = ({ value, onChange, int
           value={customHost}
           onChange={(e) => handleCustomChange(e.target.value)}
           placeholder='输入地址'
-          className='input-field flex-1'
+          className='input-field flex-1 min-w-0'
           autoFocus
         />
       )}

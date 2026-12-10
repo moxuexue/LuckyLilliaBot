@@ -95,7 +95,7 @@ const AliasEditor: React.FC<{ command: CommandInfo; config: PluginConfigState<Co
   }
 
   return (
-    <fieldset ref={container} disabled={config.saving} className="min-w-52 space-y-2 disabled:opacity-60">
+    <fieldset ref={container} disabled={config.saving} className="min-w-0 md:min-w-52 space-y-2 disabled:opacity-60">
       {aliases.map((alias, index) => (
         <div key={index} className="flex items-center gap-1">
           <input
@@ -104,7 +104,7 @@ const AliasEditor: React.FC<{ command: CommandInfo; config: PluginConfigState<Co
             aria-label={command.name + ' 的别名 ' + (index + 1)}
             aria-invalid={!!config.errors[errorPath + '.aliases.' + index]}
             placeholder="填写别名，不含前缀"
-            className="input-field min-w-0 w-full text-sm"
+            className="input-field min-w-0 w-full text-base md:text-sm"
           />
           <button
             type="button"
@@ -124,11 +124,11 @@ const AliasEditor: React.FC<{ command: CommandInfo; config: PluginConfigState<Co
           requestAnimationFrame(() => container.current?.querySelectorAll('input')[aliases.length]?.focus())
         }}
         aria-label={'为 ' + command.name + ' 添加别名'}
-        className="btn-glass inline-flex items-center gap-1 px-2 py-1 text-xs text-theme-secondary"
+        className="btn-glass inline-flex items-center gap-1 px-2 py-1 text-xs text-theme-secondary whitespace-nowrap shrink-0"
       >
         <Plus size={14} />添加别名
       </button>
-      {errors.map(error => <p key={error} className="text-xs text-red-500" role="alert">{error}</p>)}
+      {errors.map(error => <p key={error} className="text-xs text-red-500 break-words [overflow-wrap:anywhere]" role="alert">{error}</p>)}
     </fieldset>
   )
 }
@@ -147,7 +147,7 @@ const AuthorityEditor: React.FC<{ command: CommandInfo; config: PluginConfigStat
     config.setValue({ ...config.value, permissions })
   }
   return (
-    <div className="min-w-40 space-y-1">
+    <div className="min-w-0 md:min-w-40 space-y-1">
       <SelectInput<CommandInfo['authority'] | ''>
         value={selected}
         options={[
@@ -180,10 +180,10 @@ const CommandTable: React.FC<{ config: PluginConfigState<CommandsConfig> }> = ({
     <div className="space-y-2">
       <div className="text-sm font-medium text-theme">现在有的指令（{commands.length}）</div>
       <p className="text-xs text-theme-muted">在“谁能用”中设置每条指令的权限，保存后立即生效；原名和所有别名共用该权限。选择“默认”可恢复插件的默认权限。</p>
-      {config.errors.permissions && <p className="text-sm text-red-500" role="alert">{config.errors.permissions}</p>}
+      {config.errors.permissions && <p className="text-sm text-red-500 break-words [overflow-wrap:anywhere]" role="alert">{config.errors.permissions}</p>}
       <p className="text-xs text-theme-muted">每条指令可添加多个别名，填写别名本身，不含指令前缀。保存后立即生效，原指令名和插件提供的别名仍可使用。</p>
-      {config.errors.aliases && <p className="text-sm text-red-500" role="alert">{config.errors.aliases}</p>}
-      <div className="overflow-x-auto">
+      {config.errors.aliases && <p className="text-sm text-red-500 break-words [overflow-wrap:anywhere]" role="alert">{config.errors.aliases}</p>}
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full min-w-[44rem] text-sm">
           <thead>
             <tr className="text-left text-theme-muted">
@@ -217,6 +217,44 @@ const CommandTable: React.FC<{ config: PluginConfigState<CommandsConfig> }> = ({
           </tbody>
         </table>
       </div>
+      <div className="md:hidden space-y-3">
+        {commands.map(command => (
+          <div
+            key={`${command.owner ?? ''}\n${command.name}`}
+            className="rounded-xl border border-theme-divider bg-theme-item/40 p-3.5 space-y-2.5"
+          >
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <div className="font-mono text-sm font-medium text-theme break-all">{command.syntax}</div>
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-theme-item text-theme-secondary max-w-full truncate">
+                  {titleOf(command.owner)}
+                </span>
+              </div>
+              {command.description && <p className="text-xs text-theme-secondary leading-relaxed">{command.description}</p>}
+            </div>
+            {command.aliases.length > 0 && (
+              <div className="text-xs text-theme-muted break-words">已生效别名：{command.aliases.join('、')}</div>
+            )}
+            {command.hidden && <div className="text-xs text-theme-hint">不在指令菜单里</div>}
+            {command.conflicts.map(conflict => (
+              <div key={`${conflict.name}\n${conflict.with ?? ''}`} className="flex items-start gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+                <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
+                <span className="min-w-0 flex-1 break-words">「{conflict.name}」和「{titleOf(conflict.with)}」的重名，两个插件都收到的消息由先注册的处理</span>
+              </div>
+            ))}
+            <div className="grid grid-cols-1 gap-2.5 pt-2 border-t border-black/5 dark:border-white/10">
+              <div className="space-y-1">
+                <div className="text-xs text-theme-muted">谁能用</div>
+                <AuthorityEditor command={command} config={config} />
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-theme-muted">自定义别名</div>
+                <AliasEditor command={command} config={config} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -246,9 +284,9 @@ const ConflictBadge: React.FC<{ plugin: PluginEntryStatus }> = ({ plugin }) => {
     <a
       href={ctx.pageHref('commands')}
       title={`和别的插件重名的指令：${clashing.map(command => command.name).join('、')}`}
-      className="btn-glass flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400"
+      className="btn-glass inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 whitespace-nowrap shrink-0"
     >
-      <AlertTriangle size={14} />
+      <AlertTriangle size={14} className="shrink-0" />
       指令重名
     </a>
   )

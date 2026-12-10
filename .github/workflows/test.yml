@@ -53,7 +53,7 @@ jobs:
       - name: Checkout NTQQ plugin source
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.NTQQ_REPOSITORY || 'LuckyLilliaDev/lucky-lillia-plugin-ntqq-protocol' }}
+          repository: ${{ vars.NTQQ_REPOSITORY || 'linyuchen/lucky-lillia-plugin-ntqq-protocol' }}
           ref: ${{ vars.NTQQ_REF || 'main' }}
           path: _integration/ntqq
           persist-credentials: false
@@ -61,7 +61,7 @@ jobs:
       - name: Checkout OneBot plugin and integration suite
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.ONEBOT_REPOSITORY || 'LuckyLilliaDev/lucky-lillia-plugin-onebot11' }}
+          repository: ${{ vars.ONEBOT_REPOSITORY || 'linyuchen/lucky-lillia-plugin-onebot11' }}
           ref: ${{ vars.ONEBOT_REF || 'main' }}
           path: _integration/onebot
           persist-credentials: false

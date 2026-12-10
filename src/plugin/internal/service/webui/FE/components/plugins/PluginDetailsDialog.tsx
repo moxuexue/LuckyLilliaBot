@@ -55,26 +55,26 @@ const PluginDetailsDialog: React.FC<{ source: PluginDetailsSource; onClose(): vo
   return (
     <Portal>
       {/* A click outside does not close it: too easy to hit by accident */}
-      <div className="fixed inset-0 scrim flex items-center justify-center p-4" style={{ zIndex: 9000 }}>
+      <div className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4" style={{ zIndex: 9000 }}>
         <div role="dialog" aria-modal="true" aria-label={`${source.title} 的详情`} className="glass glass-thick r-window glass-pop w-full max-w-3xl max-h-[85vh] flex flex-col">
           <div className="flex shrink-0 items-start gap-3 p-4 sm:gap-4 sm:p-6 hairline-b">
             <PluginIcon plugin={{ iconUrl: source.iconUrl, manifest: { icon: source.icon } }} className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl" fill="gradient-primary-br text-white" size={28} />
             <div className="flex-1 min-w-0">
-              <h3 className="text-lg font-semibold text-theme break-words">{source.title}</h3>
+              <h3 className="text-lg font-semibold text-theme break-words [overflow-wrap:anywhere]">{source.title}</h3>
               <p className="text-xs text-theme-hint break-all">{source.name}{source.version ? ` · v${source.version}` : ''}</p>
               {source.author && <p className="text-xs text-theme-secondary mt-1 break-words">作者 <AuthorName author={source.author} /></p>}
             </div>
-            <button type="button" title="关闭" onClick={onClose} className="p-2 -m-2 text-theme-hint hover:text-theme transition-colors">
+            <button type="button" title="关闭" aria-label="关闭" onClick={onClose} className="p-2 -m-2 shrink-0 text-theme-hint hover:text-theme transition-colors">
               <X size={22} />
             </button>
           </div>
 
           <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
-            {source.description && <p className="text-sm text-theme">{source.description}</p>}
+            {source.description && <p className="text-sm text-theme break-words">{source.description}</p>}
             {error && (
-              <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-red-500">
-                <span className="min-w-0 break-words">读取详情失败：{error}</span>
-                <button type="button" onClick={() => setAttempt(value => value + 1)} className="btn-glass">重试</button>
+              <div role="alert" className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-red-500">
+                <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">读取详情失败：{error}</span>
+                <button type="button" onClick={() => setAttempt(value => value + 1)} className="btn-glass self-end sm:self-auto whitespace-nowrap shrink-0">重试</button>
               </div>
             )}
             {source.load && !details && !error && <div className="flex justify-center py-10"><Loader2 size={28} className="animate-spin text-pink-500" /></div>}
@@ -92,7 +92,7 @@ const PluginDetailsDialog: React.FC<{ source: PluginDetailsSource; onClose(): vo
                         src={shot.url}
                         alt={shot.caption ?? ''}
                         loading="lazy"
-                        className={shots.length > 1 ? 'h-48 w-auto max-w-[32rem] object-cover' : 'w-full max-h-80 object-contain'}
+                        className={shots.length > 1 ? 'h-48 w-auto max-w-[min(32rem,calc(100vw-4rem))] object-cover' : 'w-full max-h-80 object-contain'}
                       />
                     </button>
                     {shot.caption && <figcaption className="mt-1.5 text-xs text-theme-muted text-center truncate">{shot.caption}</figcaption>}

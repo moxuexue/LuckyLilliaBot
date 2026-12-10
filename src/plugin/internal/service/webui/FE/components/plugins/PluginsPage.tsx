@@ -333,15 +333,14 @@ const PluginsPage: React.FC = () => {
                   </button>
                 ))}</div>
               </div>
-              <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
-                <SlotOutlet name="plugins.toolbar" />
-                <div className="inline-flex items-center rounded-xl bg-theme-item p-0.5" role="group" aria-label="视图切换">
+              <div className="w-full sm:w-auto sm:ml-auto flex max-w-full flex-wrap items-center justify-between sm:justify-end gap-2">
+                <div className="inline-flex items-center rounded-xl bg-theme-item p-0.5 shrink-0" role="group" aria-label="视图切换">
                   <button
                     type="button"
                     onClick={() => { setLayout('card'); update({ page: 1 }) }}
                     aria-pressed={layout === 'card'}
                     title="卡片视图"
-                    className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs transition-colors ${layout === 'card' ? 'bg-pink-500/15 text-pink-600 dark:text-pink-400 font-medium' : 'text-theme-muted hover:text-theme'}`}
+                    className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ${layout === 'card' ? 'bg-pink-500/15 text-pink-600 dark:text-pink-400 font-medium' : 'text-theme-muted hover:text-theme'}`}
                   >
                     <LayoutGrid size={15} /><span className="hidden sm:inline">卡片</span>
                   </button>
@@ -350,15 +349,18 @@ const PluginsPage: React.FC = () => {
                     onClick={() => { setLayout('list'); update({ page: 1 }) }}
                     aria-pressed={layout === 'list'}
                     title="列表视图"
-                    className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs transition-colors ${layout === 'list' ? 'bg-pink-500/15 text-pink-600 dark:text-pink-400 font-medium' : 'text-theme-muted hover:text-theme'}`}
+                    className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ${layout === 'list' ? 'bg-pink-500/15 text-pink-600 dark:text-pink-400 font-medium' : 'text-theme-muted hover:text-theme'}`}
                   >
                     <List size={15} /><span className="hidden sm:inline">列表</span>
                   </button>
                 </div>
-                {catalog.available && <button type="button" onClick={() => catalog.sources.forEach(source => source.state.refresh())} disabled={checking || packageBusy || !catalog.sources.length}
-                  title="检查更新" className="btn-glass inline-flex items-center gap-1.5 text-sm"><RefreshCw size={16} className={checking ? 'animate-spin' : ''} /><span className="hidden sm:inline">检查更新</span></button>}
-                <button type="button" disabled={scanning} onClick={() => setInstallingLocal(true)} className="btn-primary inline-flex items-center gap-1.5 text-sm"><FileUp size={16} />本地安装</button>
-                {added.map(c => <button key={contributionKey(c)} type="button" onClick={() => update({ mode: contributionKey(c) })} className="btn-glass text-sm">{titleOf(c)}</button>)}
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <SlotOutlet name="plugins.toolbar" />
+                  {catalog.available && <button type="button" onClick={() => catalog.sources.forEach(source => source.state.refresh())} disabled={checking || packageBusy || !catalog.sources.length}
+                    title="检查更新" aria-label="检查更新" className="btn-glass inline-flex items-center gap-1.5 text-sm whitespace-nowrap shrink-0"><RefreshCw size={16} className={checking ? 'animate-spin' : ''} /><span className="hidden sm:inline">检查更新</span></button>}
+                  <button type="button" disabled={scanning} onClick={() => setInstallingLocal(true)} className="btn-primary inline-flex items-center gap-1.5 text-sm whitespace-nowrap shrink-0"><FileUp size={16} />本地安装</button>
+                  {added.map(c => <button key={contributionKey(c)} type="button" onClick={() => update({ mode: contributionKey(c) })} className="btn-glass text-sm whitespace-nowrap shrink-0">{titleOf(c)}</button>)}
+                </div>
               </div>
             </div>
             <div className="space-y-1.5">
@@ -391,10 +393,10 @@ const PluginsPage: React.FC = () => {
               {view.installation !== 'uninstalled' && catalog.available && <label className="inline-flex shrink-0 items-center gap-1.5 px-1 text-xs text-theme-secondary"><input type="checkbox" checked={view.updatesOnly} onChange={event => update({ updatesOnly: event.target.checked })} className="accent-pink-500" />只看可更新{updateCount > 0 && ` (${updateCount})`}</label>}
             </div>
           </div>
-          {listError && <div role="alert" className="card p-4 flex items-center gap-3 text-sm"><p className="flex-1 text-red-500">加载已安装插件失败：{listError}</p><button type="button" onClick={() => void refresh()} className="btn-glass">重试</button></div>}
+          {listError && <div role="alert" className="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-sm"><p className="flex-1 min-w-0 text-red-500 break-words [overflow-wrap:anywhere]">加载已安装插件失败：{listError}</p><button type="button" onClick={() => void refresh()} className="btn-glass self-end sm:self-auto whitespace-nowrap shrink-0">重试</button></div>}
           {catalog.sources.map(({ key, state }) => {
             const errors = [state.installedError && `加载插件包失败：${state.installedError}`, state.updatesError && `检查更新失败：${state.updatesError}`, view.installation !== 'installed' && state.error && `加载市场目录失败：${state.error}`].filter(Boolean)
-            return errors.length ? <div key={key} role="alert" className="card p-4 flex items-start gap-3 text-sm"><div className="flex-1 min-w-0 space-y-1 text-red-500 break-words">{errors.map((error, index) => <p key={index}>{error}</p>)}</div><button type="button" disabled={checking || packageBusy} onClick={() => { state.refresh(); if (view.installation !== 'installed') state.retry() }} className="btn-glass">重试</button></div> : null
+            return errors.length ? <div key={key} role="alert" className="card p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3 text-sm"><div className="flex-1 min-w-0 space-y-1 text-red-500 break-words [overflow-wrap:anywhere]">{errors.map((error, index) => <p key={index}>{error}</p>)}</div><button type="button" disabled={checking || packageBusy} onClick={() => { state.refresh(); if (view.installation !== 'installed') state.retry() }} className="btn-glass self-end sm:self-auto whitespace-nowrap shrink-0">重试</button></div> : null
           })}
           {view.installation !== 'installed' && !catalog.available && <div className="card p-5 text-sm text-theme-secondary">启用「插件市场」后可浏览未安装的插件。已安装插件仍可正常管理。</div>}
           {catalogLoading && <div className="flex items-center justify-center gap-2 py-4 text-sm text-theme-muted"><Loader2 size={18} className="animate-spin" />正在加载市场目录…</div>}
@@ -423,7 +425,7 @@ const PluginsPage: React.FC = () => {
         </>
       ) : addedView && (
         <>
-          <div className="flex items-center gap-3"><button type="button" onClick={() => update({ mode: 'list' })} className="btn-glass inline-flex items-center gap-1.5 text-sm"><ArrowLeft size={16} />返回插件</button><h3 className="font-medium text-theme">{titleOf(addedView)}</h3></div>
+          <div className="flex items-center gap-3"><button type="button" onClick={() => update({ mode: 'list' })} className="btn-glass inline-flex items-center gap-1.5 text-sm whitespace-nowrap shrink-0"><ArrowLeft size={16} />返回插件</button><h3 className="font-medium text-theme min-w-0 truncate">{titleOf(addedView)}</h3></div>
           <PluginBoundary key={contributionKey(addedView)} owner={addedView.owner} failure={{ key: contributionKey(addedView), where: `插件页的「${titleOf(addedView)}」` }}><addedView.component configAction={configAction} showDetails={setDetailsOf} /></PluginBoundary>
         </>
       )}

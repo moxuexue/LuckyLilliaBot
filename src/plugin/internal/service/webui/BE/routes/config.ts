@@ -16,15 +16,19 @@ export function createConfigRoutes(ctx: Context): Hono {
   router.get('/network-interfaces', async (c) => {
     try {
       const isDocker = isDockerEnvironment()
-      const interfaces = networkInterfaces()
       const addresses: string[] = []
       if (!isDocker) {
-        for (const name in interfaces) {
-          for (const iface of interfaces[name] || []) {
-            if (iface.family === 'IPv4' && !iface.internal) {
-              addresses.push(iface.address)
+        try {
+          const interfaces = networkInterfaces()
+          for (const name in interfaces) {
+            for (const iface of interfaces[name] || []) {
+              if (iface.family === 'IPv4' && !iface.internal) {
+                addresses.push(iface.address)
+              }
             }
           }
+        } catch {
+          // Restricted sandboxes (e.g. Android SELinux) may refuse interface enumeration
         }
       }
       return c.json({ success: true, data: addresses, isDocker })

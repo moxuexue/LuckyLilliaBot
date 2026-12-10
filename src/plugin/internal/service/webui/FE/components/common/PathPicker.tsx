@@ -68,7 +68,7 @@ export const PathPicker: React.FC<PathPickerProps> = ({ value, onChange, select 
         type="button"
         disabled={disabled}
         onClick={() => setOpen(true)}
-        className="btn-glass text-sm flex items-center gap-1.5 flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn-glass text-sm inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <FolderOpen size={16} />
         浏览
@@ -155,16 +155,16 @@ const PathBrowser: React.FC<PathBrowserProps> = ({ initial, select, accept, titl
 
   return (
     <Portal>
-      <div className="fixed inset-0 scrim flex items-center justify-center p-4" style={{ zIndex: 10000 }} onClick={onClose}>
+      <div className="fixed inset-0 scrim flex items-center justify-center p-3 sm:p-4" style={{ zIndex: 10000 }} onClick={onClose}>
         <div className="glass glass-thick r-window glass-pop w-full max-w-2xl flex flex-col max-h-[85vh]" onClick={e => e.stopPropagation()}>
-          <div className="flex items-center justify-between px-6 pt-5 pb-3">
-            <h3 className="text-lg font-semibold text-theme">{title}</h3>
-            <button type="button" onClick={onClose} className="p-2 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors">
+          <div className="flex items-center justify-between gap-2 px-4 sm:px-6 pt-4 sm:pt-5 pb-3">
+            <h3 className="text-lg font-semibold text-theme min-w-0 truncate">{title}</h3>
+            <button type="button" onClick={onClose} aria-label="关闭" className="p-2 shrink-0 text-theme-muted hover:text-theme hover:bg-theme-item rounded-lg transition-colors">
               <X size={20} />
             </button>
           </div>
 
-          <div className="px-6 space-y-3">
+          <div className="px-4 sm:px-6 space-y-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -221,11 +221,11 @@ const PathBrowser: React.FC<PathBrowserProps> = ({ initial, select, accept, titl
             </div>
           </div>
 
-          <div className="mx-6 mt-3 rounded-xl border border-theme-divider overflow-y-auto min-h-[16rem] flex-1">
+          <div className="mx-4 sm:mx-6 mt-3 rounded-xl border border-theme-divider overflow-y-auto min-h-[14rem] sm:min-h-[16rem] flex-1">
             {loading && !listing ? (
               <div className="flex justify-center py-16"><LoaderCircle size={28} className="animate-spin text-pink-500" /></div>
             ) : error ? (
-              <p className="p-4 text-sm text-red-500">{error}</p>
+              <p className="p-4 text-sm text-red-500 break-words [overflow-wrap:anywhere]">{error}</p>
             ) : entries.length === 0 ? (
               <p className="p-4 text-sm text-theme-muted">{needle ? '没有名字里带这些字的项' : '这个文件夹是空的'}</p>
             ) : (
@@ -243,7 +243,7 @@ const PathBrowser: React.FC<PathBrowserProps> = ({ initial, select, accept, titl
                           ? 'bg-pink-50 dark:bg-pink-900/20 text-pink-500'
                           : 'text-theme hover:bg-theme-item'}`}
                       >
-                        <Icon size={16} className={active ? 'text-pink-500' : entry.dir ? 'text-amber-500' : 'text-theme-muted'} />
+                        <Icon size={16} className={`shrink-0 ${active ? 'text-pink-500' : entry.dir ? 'text-amber-500' : 'text-theme-muted'}`} />
                         <span className="truncate">{entry.name}</span>
                       </button>
                     </li>
@@ -252,16 +252,18 @@ const PathBrowser: React.FC<PathBrowserProps> = ({ initial, select, accept, titl
               </ul>
             )}
           </div>
-          {listing?.truncated && <p className="px-6 pt-2 text-xs text-theme-muted">这个文件夹里的项太多，只列出了前一部分，可以筛选或直接在上面输入路径</p>}
+          {listing?.truncated && <p className="px-4 sm:px-6 pt-2 text-xs text-theme-muted">这个文件夹里的项太多，只列出了前一部分，可以筛选或直接在上面输入路径</p>}
 
-          <div className="flex items-center gap-3 p-6 pt-4">
-            <span className="flex-1 min-w-0 truncate text-xs text-theme-muted font-mono" title={chosen ?? undefined}>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 p-4 sm:p-6 pt-4">
+            <span className="w-full sm:w-auto sm:flex-1 min-w-0 truncate text-xs text-theme-muted font-mono" title={chosen ?? undefined}>
               {chosen ?? (select === 'file' ? '点一个文件选中它，双击直接选用' : '')}
             </span>
-            <button type="button" onClick={onClose} className="px-5 py-2 text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors">取消</button>
-            <button type="button" disabled={!chosen} onClick={() => chosen && onPick(chosen)} className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed">
-              {select === 'directory' ? '选择这个文件夹' : '选择'}
-            </button>
+            <div className="flex items-center gap-2 ml-auto shrink-0">
+              <button type="button" onClick={onClose} className="px-4 sm:px-5 py-2 text-theme-secondary hover:bg-theme-item rounded-xl font-medium transition-colors whitespace-nowrap shrink-0">取消</button>
+              <button type="button" disabled={!chosen} onClick={() => chosen && onPick(chosen)} className="btn-primary whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+                {select === 'directory' ? '选择这个文件夹' : '选择'}
+              </button>
+            </div>
           </div>
         </div>
       </div>
